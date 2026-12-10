@@ -42,7 +42,7 @@ export function baseGraph(site: URL | undefined) {
       url: root,
       installUrl: APP.installUrl,
       image: abs(site, '/icons/icon-512.png'),
-      screenshot: abs(site, '/og/default.png'),
+      screenshot: abs(site, '/og/default.jpg'),
       description: APP.description,
       featureList: FEATURES.map((f) => f.title),
       softwareHelp: abs(site, '/how-it-works/'),

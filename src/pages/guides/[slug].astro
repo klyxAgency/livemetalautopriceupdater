@@ -25,7 +25,7 @@ const schema: Record<string, unknown>[] = [
     '@id': `${url}#article`,
     headline: d.title,
     description: d.description,
-    image: abs(Astro.site, '/og/guides.png'),
+    image: abs(Astro.site, '/og/guides.jpg'),
     datePublished: d.published,
     dateModified: d.updated,
     wordCount: words,
@@ -40,7 +40,7 @@ const schema: Record<string, unknown>[] = [
 ];
 if (d.howto) schema.push(howToSchema(d.title, d.description, d.howto));
 ---
-<Base title={`${d.seoTitle ?? d.title}`} description={d.description} type="article" ogImage="/og/guides.png" published={d.published} modified={d.updated}
+<Base title={`${d.seoTitle ?? d.title}`} description={d.description} type="article" ogImage="/og/guides.jpg" published={d.published} modified={d.updated}
   crumbs={[{ name: 'Guides', href: '/guides/' }, { name: d.title, href: `/guides/${g.id}/` }]} schema={schema} markdownAlt={`/guides/${g.id}.md`}>
   <article class="wrap section-sm">
     <div class="guide-layout">
