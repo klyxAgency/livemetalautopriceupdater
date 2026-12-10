@@ -394,3 +394,34 @@ caption { caption-side: bottom; padding: 12px; font-size: .82rem; color: var(--m
   #hero-fx { display: none; }
 }
 @media print { .bg-fx, .site-header, .site-footer, .cta, #hero-fx { display: none !important; } body { background: #fff; color: #000; } }
+
+/* ---------- Video grid ---------- */
+.yt-sm .yt-play { width: 58px; height: 58px; }
+.vid-grid { display: grid; gap: 14px; margin-top: 14px; }
+@media (min-width: 640px) { .vid-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .vid-grid { grid-template-columns: repeat(4, 1fr); } }
+.vid-item h3 { font-size: .95rem; font-family: var(--font); font-weight: 600; letter-spacing: 0; margin: 10px 2px 0; line-height: 1.4; }
+.vid-item .yt-cap { font-size: .75rem; }
+
+/* ---------- Keyword solution cards ---------- */
+.kw-card { display: block; text-decoration: none; color: inherit; }
+.kw-card h3 { font-size: 1.08rem; }
+.kw-card p { color: var(--muted); margin: 0 0 10px; font-size: .95rem; }
+.kw-card span { font-size: .88rem; color: var(--gold-2); }
+
+/* ---------- Compact feature list ---------- */
+.feat-mini { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 18px; align-items: start; }
+.feat-mini .f-ic { width: 40px; height: 40px; margin: 0; }
+.feat-mini h3 { font-size: 1rem; margin: 2px 0 4px; }
+.feat-mini p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+/* ---------- Step rows (always visible screenshots) ---------- */
+.step-rows { display: grid; gap: clamp(40px, 7vw, 80px); }
+
+/* ---------- Socials ---------- */
+.socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.socials a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line-2); color: #d8cfbf; text-decoration: none; font-size: .86rem; }
+.socials a:hover { border-color: var(--gold-2); color: var(--gold-1); }
+.foot-klyx { border-top: 1px solid var(--line-2); margin-top: 36px; padding-top: 28px; }
+.foot-klyx ul { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); column-gap: 20px; }
+.yt-sm .yt-cap { left: auto; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,.8); font-size: .72rem; font-variant-numeric: tabular-nums; }

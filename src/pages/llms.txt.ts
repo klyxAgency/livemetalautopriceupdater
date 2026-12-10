@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { APP, ORG, COMPETITORS, SYNC, PLANS } from '../data/site';
+import { APP, ORG, COMPETITORS, SYNC, PLANS, VIDEOS } from '../data/site';
 import { pages } from '../lib/llm';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -34,12 +34,18 @@ ${guides.map((g) => `- [${g.data.title}](${u(`/guides/${g.id}/`)}): ${g.data.ans
 - [All Shopify gold price apps compared](${u('/compare/')}): Live Metal vs MetalIQ, GoldSync, GPE, nFusion and Gold Feed
 ${COMPETITORS.map((c) => `- [Live Metal vs ${c.name}](${u(`/compare/${c.slug}/`)}): Automatic updates $9.99 vs $${c.autoPrice}/month`).join('\n')}
 
+## Videos
+
+${VIDEOS.map((v) => `- [${v.title}](https://www.youtube.com/watch?v=${v.id}): ${v.description}`).join('\n')}
+
 ## Optional
 
 - [Full content for LLMs](${u('/llms-full.txt')}): Every fact, feature, plan, comparison and FAQ in one Markdown file
 - [Privacy policy](${u('/privacy/')})
 - [Terms of service](${u('/terms/')})
 - [KLYX](${ORG.url}): Developer of the app
+${ORG.instagram.map((i) => `- [Instagram ${i.handle}](${i.url})`).join('\n')}
+- [Website source on GitHub](${ORG.github})
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

@@ -1,12 +1,12 @@
 ---
-// Lightweight YouTube facade: loads the real player only after a click (saves ~500 KB).
-import { APP } from '../data/site';
+// Lightweight YouTube facade: loads the real player only after a click (saves ~500 KB per video).
+import { VIDEOS } from '../data/site';
 import Icon from './Icon.astro';
-const id = APP.youtubeId;
+const { video = VIDEOS[0], compact = false } = Astro.props;
 ---
-<div class="yt glow" data-yt={id}>
-  <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={`Video: ${APP.video.title}`} width="480" height="360" loading="lazy" decoding="async" />
-  <button class="yt-play" type="button" aria-label={`Play video: ${APP.video.title}`}><Icon name="play" size={30} /></button>
-  <span class="yt-cap">▶ Watch the 4-minute setup · {APP.video.title}</span>
-  <noscript><a href={`https://www.youtube.com/watch?v=${id}`}>Watch on YouTube</a></noscript>
+<div class={`yt glow ${compact ? 'yt-sm' : ''}`} data-yt={video.id}>
+  <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt={`Video: ${video.title}`} width="480" height="360" loading="lazy" decoding="async" lang={video.lang} />
+  <button class="yt-play" type="button" aria-label={`Play video: ${video.title}`}><Icon name="play" size={compact ? 22 : 30} /></button>
+  <span class="yt-cap" lang={video.lang}>{compact ? video.mins : `▶ ${video.mins} · ${video.short}`}</span>
+  <noscript><a href={`https://www.youtube.com/watch?v=${video.id}`}>Watch on YouTube</a></noscript>
 </div>

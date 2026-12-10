@@ -8,19 +8,20 @@ import Pricing from '../components/Pricing.astro';
 import CompareCards from '../components/CompareCards.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
-import { APP, FEATURES, STEPS, METALS, COMPETITORS, HOME_FAQ, LM_YEARLY, yearly } from '../data/site';
-import { faqSchema, videoSchema, howToSchema } from '../lib/schema';
+import { APP, FEATURES, STEPS, METALS, COMPETITORS, FAQ, HOME_FAQ, VIDEOS, KEYWORD_SOLUTIONS, LM_YEARLY, yearly } from '../data/site';
+import { faqSchema, allVideosSchema, howToSchema } from '../lib/schema';
 
 const title = 'Auto Update Gold Price on Shopify | Live Metal Price Updater';
 const description = 'Shopify app that auto-updates jewellery prices from live gold, silver and platinum rates. Price by weight, karat and making charges. From $9.99/mo.';
 const schema = [
   faqSchema(HOME_FAQ),
-  videoSchema(Astro.site),
+  ...allVideosSchema(Astro.site),
   howToSchema('How to automatically update Shopify jewellery prices with live gold rates', 'Set up Live Metal Auto Price Updater so every jewellery variant is repriced from the live gold rate.', STEPS),
 ];
 const ticker = ['Gold 24K', 'Gold 22K', 'Gold 18K', 'Gold 14K', 'Silver 925', 'Silver 999', 'Platinum', 'Palladium', 'Diamonds / ct', 'IBJA India', 'MintJewels UAE', 'eBullion', 'GraphQL bulk sync', 'Stop-loss floors'];
 const bars = [{ name: 'Live Metal', v: LM_YEARLY, us: true }, ...COMPETITORS.map((c) => ({ name: c.name, v: yearly(c.autoPrice), us: false }))].sort((a, b) => a.v - b.v);
 const max = Math.max(...bars.map((b) => b.v));
+const [mainVideo, ...moreVideos] = VIDEOS;
 ---
 <Base title={title} description={description} schema={schema} markdownAlt="/index.md">
   <!-- HERO -->
@@ -30,7 +31,7 @@ const max = Math.max(...bars.map((b) => b.v));
       <div>
         <a class="pill" href="/pricing/"><b>New</b> 2-minute price sync on Elite →</a>
         <h1 data-split>Auto-update Shopify jewellery prices with <span class="gold">live gold rates</span></h1>
-        <p class="lead">Live Metal recalculates every ring, chain and bangle from the live gold, silver, platinum and diamond rate, using <strong>your</strong> formula: weight × purity × rate + making charges. No spreadsheets. No manual edits. Prices stay on today's rate.</p>
+        <p class="lead">The gold price updater for Shopify. Live Metal recalculates every ring, chain and bangle from the live gold, silver, platinum and diamond rate, using <strong>your</strong> formula: weight × purity × rate + making charges. No spreadsheets. No manual edits.</p>
         <div class="btn-row">
           <a class="btn btn-gold btn-lg magnetic" href={APP.installUrl} rel="noopener" target="_blank">Install free on Shopify <Icon name="arrow" size={18} /></a>
           <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
@@ -47,7 +48,7 @@ const max = Math.max(...bars.map((b) => b.v));
   </section>
 
   <div class="marquee" aria-hidden="true">
-    <div class="marquee-track"><span>{ticker.join(' ')}</span>{[...ticker, ...ticker].map((t) => <span>{t}</span>)}</div>
+    <div class="marquee-track">{[...ticker, ...ticker].map((t) => <span>{t}</span>)}</div>
   </div>
 
   <!-- WHAT IS (AEO definition block) -->
@@ -63,34 +64,52 @@ const max = Math.max(...bars.map((b) => b.v));
           <div class="stat glow reveal"><b class="gold">60s</b><span>Live rate refresh</span></div>
           <div class="stat glow reveal" style="--d:80ms"><b class="gold" data-count="90" data-suffix="×">90×</b><span>Faster bulk updates vs REST</span></div>
           <div class="stat glow reveal" style="--d:160ms"><b class="gold">$9.99</b><span>Automation from, per month</span></div>
-          <div class="stat glow reveal" style="--d:240ms"><b class="gold" data-count="9">9</b><span>Metals and diamonds supported</span></div>
+          <div class="stat glow reveal" style="--d:240ms"><b class="gold" data-count="9">9</b><span>Metals and purities</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FEATURES -->
-  <section class="section" id="features">
+  <!-- KEYWORD SOLUTIONS: one card per target search query -->
+  <section class="section" id="solutions">
     <div class="wrap">
-      <div class="sec-head center reveal">
-        <p class="eyebrow">Features</p>
-        <h2>Everything you need to price jewellery automatically</h2>
-        <p class="lead" style="margin-inline:auto">Built for Shopify jewellers whose costs move with the metal market every day.</p>
+      <div class="sec-head reveal">
+        <p class="eyebrow">What jewellers search for</p>
+        <h2>One app for every way you automate gold pricing on Shopify</h2>
       </div>
       <div class="grid grid-3">
-        {FEATURES.slice(0, 6).map((f, i) => (
-          <article class="feat card glow reveal" style={`--d:${(i % 3) * 90}ms`}>
-            <div class="f-ic"><Icon name={f.icon} /></div>
-            <h3>{f.title}</h3>
-            <p>{f.short}</p>
-          </article>
+        {KEYWORD_SOLUTIONS.map((k, i) => (
+          <a class="kw-card card glow reveal" href={k.href} style={`--d:${(i % 3) * 80}ms`}>
+            <h3>{k.kw}</h3>
+            <p>{k.text}</p>
+            <span>Learn more →</span>
+          </a>
         ))}
       </div>
-      <p class="center" style="margin-top:28px"><a class="btn btn-ghost" href="/features/">Explore all features <Icon name="arrow" size={16} /></a></p>
     </div>
   </section>
 
-  <!-- HOW IT WORKS: scrollytelling -->
+  <!-- ALL FEATURES -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="eyebrow">All features</p>
+        <h2>Everything you need to price jewellery automatically</h2>
+        <p class="lead" style="margin-inline:auto">Built for Shopify jewellers whose costs move with the metal market every day.</p>
+      </div>
+      <div class="grid grid-2">
+        {FEATURES.map((f, i) => (
+          <a class="feat-mini glow reveal" href={`/features/#${f.id}`} style={`--d:${(i % 2) * 70}ms;text-decoration:none;color:inherit`}>
+            <div class="feat"><div class="f-ic"><Icon name={f.icon} size={20} /></div></div>
+            <div><h3>{f.title}</h3><p>{f.short}</p></div>
+          </a>
+        ))}
+      </div>
+      <p class="center" style="margin-top:28px"><a class="btn btn-ghost" href="/features/">Feature details and screenshots <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS: every step has its own visible screenshot -->
   <section class="section" id="how">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -98,31 +117,36 @@ const max = Math.max(...bars.map((b) => b.v));
         <h2>From live gold rate to Shopify price in four steps</h2>
         <p class="lead">Set it up once in about 15 minutes. After that, prices update themselves.</p>
       </div>
-      <div class="story" data-story>
-        <div class="story-steps steps">
-          {STEPS.map((s, i) => (
-            <div class="step" data-idx={i}>
-              <span class="step-n">{s.n}</span>
-              <div><h3>{s.title}</h3><p>{s.text}</p></div>
-              <div class="step-img"><Screen name={s.img} alt={`${s.title}: Live Metal app screenshot`} /></div>
-            </div>
-          ))}
-        </div>
-        <div class="story-media" aria-hidden="true">
-          {STEPS.map((s, i) => <Screen name={s.img} alt="" />)}
-        </div>
+      <div class="step-rows">
+        {STEPS.map((s, i) => (
+          <div class={`split ${i % 2 ? 'rev' : ''}`}>
+            <div class="step reveal"><span class="step-n">{s.n}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></div>
+            <div class="reveal" style="--d:120ms"><Screen name={s.img} alt={`Step ${s.n}, ${s.title}: Live Metal app screenshot`} /></div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- VIDEO -->
-  <section class="section-sm">
-    <div class="wrap wrap-narrow">
+  <!-- VIDEOS -->
+  <section class="section-sm" id="videos">
+    <div class="wrap">
       <div class="sec-head center reveal">
-        <p class="eyebrow">Watch the setup</p>
-        <h2>See a full formula set up in 4 minutes</h2>
+        <p class="eyebrow">Video tutorials</p>
+        <h2>Watch Live Metal in action</h2>
       </div>
-      <div class="reveal"><YouTube /></div>
+      <div class="wrap-narrow" style="margin-inline:auto;padding:0">
+        <div class="reveal"><YouTube video={mainVideo} /></div>
+        <h3 class="center" style="font-size:1rem;margin-top:12px">{mainVideo.title}</h3>
+      </div>
+      <div class="vid-grid">
+        {moreVideos.map((v, i) => (
+          <div class="vid-item reveal" style={`--d:${i * 70}ms`}>
+            <YouTube video={v} compact />
+            <h3 lang={v.lang}>{v.title}</h3>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -170,7 +194,7 @@ const max = Math.max(...bars.map((b) => b.v));
         <article class="feat card glow reveal" style="--d:160ms"><div class="f-ic"><Icon name="gem" /></div><h3>Diamond and bridal brands</h3><p>Combine metal weight, purity and diamond carats in one formula for rings and sets.</p></article>
         <article class="feat card glow reveal" style="--d:240ms"><div class="f-ic"><Icon name="box" /></div><h3>Large catalogues</h3><p>A bulk price editor for Shopify that updates thousands of variants in one push.</p></article>
       </div>
-      <p class="muted" style="margin-top:20px">Used by jewellers in India (IBJA rates) and the UAE (MintJewels rates). See <a href="/shopify-jewellery-gold-rates/">Shopify jewellery gold rates</a> and <a href="/live-gold-price-shopify/">live gold price for Shopify</a>.</p>
+      <p class="muted" style="margin-top:20px">Used by jewellers in India (IBJA rates) and the UAE (MintJewels rates). Read the <a href="https://klyx.agency/case-studies/gold-price-sync-multi-location-jewelry.html" rel="noopener">multi-location gold price sync case study</a>.</p>
     </div>
   </section>
 
@@ -206,12 +230,16 @@ const max = Math.max(...bars.map((b) => b.v));
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- ALL FAQ (AI queries first) -->
   <section class="section" id="faq">
     <div class="wrap wrap-narrow">
       <div class="sec-head center reveal"><p class="eyebrow">FAQ</p><h2>Questions about automating jewellery prices on Shopify</h2></div>
-      <Faq items={HOME_FAQ} />
-      <p class="center" style="margin-top:24px"><a href="/faq/">Read all FAQs →</a></p>
+      {FAQ.map((g) => (
+        <div style="margin-bottom:32px">
+          <p class="eyebrow reveal">{g.group}</p>
+          <Faq items={g.items} id={`faq-${g.group.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} />
+        </div>
+      ))}
     </div>
   </section>
 

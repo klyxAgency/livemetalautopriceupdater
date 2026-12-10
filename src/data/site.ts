@@ -31,8 +31,60 @@ export const ORG = {
   phone: '+91-8279555123',
   whatsapp: 'https://wa.me/918279555123',
   location: 'Dehradun, India',
-  sameAs: ['https://klyx.agency/', 'https://apps.shopify.com/live-metal-auto-price-updater', `https://www.youtube.com/watch?v=hNxJYVTl64k`],
+  instagram: [
+    { handle: '@jewelsync.klyx', url: 'https://www.instagram.com/jewelsync.klyx/' },
+    { handle: '@klyx.agency', url: 'https://www.instagram.com/klyx.agency/' },
+  ],
+  github: 'https://github.com/klyxAgency/livemetalautopriceupdater',
+  sameAs: [
+    'https://klyx.agency/',
+    'https://apps.shopify.com/live-metal-auto-price-updater',
+    'https://www.instagram.com/jewelsync.klyx/',
+    'https://www.instagram.com/klyx.agency/',
+    'https://github.com/klyxAgency/livemetalautopriceupdater',
+  ],
 };
+
+// Video tutorials. Facts (title, upload date, duration) taken from each YouTube page.
+export const VIDEOS = [
+  { id: 'hNxJYVTl64k', title: 'How to Set Up Metal Price Formulas | Shopify Jewelry Store Tutorial', short: 'Set up pricing formulas', description: 'Configure pricing formulas in Live Metal Auto Price Updater and automatically update Shopify jewellery prices from live metal rates.', uploadDate: '2026-06-25T05:50:46-07:00', duration: 'PT4M26S', mins: '4:26', lang: 'en' },
+  { id: 'CzKBFM1QzUg', title: 'How to Automatically Update Gold & Silver Jewellery Price on Shopify | Live Metal Auto Price Updater', short: 'Auto-update gold and silver prices', description: 'Stop manually updating gold, silver and platinum prices across hundreds of Shopify jewellery products. Live Metal recalculates and syncs them automatically.', uploadDate: '2026-11-29T22:18:38-08:00', duration: 'PT6M12S', mins: '6:12', lang: 'en' },
+  { id: 'VzIAofn8Zhk', title: 'Stop Manually Updating Gold Prices on Shopify | Live Metal Bulk Price Updater Full Tutorial', short: 'Full tutorial: bulk gold price updates', description: 'Complete walkthrough of Live Metal (formerly Live Metal Bulk Price Updater): live rates, formulas, Variant Editor, bulk sync and automation settings.', uploadDate: '2026-03-20T00:56:38-07:00', duration: 'PT22M49S', mins: '22:49', lang: 'en' },
+  { id: 'mn0zIZkW-n0', title: 'Add a Live Metal Price Ticker to Your Shopify Jewellery Store!', short: 'Add a live metal price ticker to your store', description: 'Display live metal rates on your Shopify storefront with a continuously scrolling metal-price announcement ticker.', uploadDate: '2026-11-15T23:05:00-08:00', duration: 'PT4M4S', mins: '4:04', lang: 'en' },
+  { id: 'h4kr8I23cDE', title: 'अपने Shopify Jewellery Store में Live Metal Price Ticker जोड़ें!', short: 'Live metal price ticker (Hindi)', description: 'Hindi tutorial: add a scrolling live metal-price ticker to your Shopify jewellery store.', uploadDate: '2026-11-15T23:05:00-08:00', duration: 'PT3M47S', mins: '3:47', lang: 'hi' },
+];
+
+// Target keywords and AI queries (from the keyword research). The homepage covers each one.
+export const KEYWORD_SOLUTIONS = [
+  { kw: 'Auto update gold price on Shopify', text: 'Prices recalculate from the live gold rate and sync to Shopify on your schedule, from every 10 minutes to once a day. No manual edits.', href: '/guides/auto-update-jewelry-prices-shopify-gold-rate/' },
+  { kw: 'Live gold price for Shopify', text: 'Gold, silver, platinum and palladium rates refresh every minute from IBJA, MintJewels and eBullion, and can show on your storefront as a live ticker.', href: '/live-gold-price-shopify/' },
+  { kw: 'Shopify jewellery gold rates', text: 'Apply the day\'s jewellery gold rate (IBJA for India, MintJewels for Dubai, or global spot) to every product by karat, weight and making charge.', href: '/shopify-jewellery-gold-rates/' },
+  { kw: 'Gold price updater for Shopify', text: 'A bulk gold price updater that pushes thousands of variant prices in seconds through Shopify\'s GraphQL bulk API.', href: '/features/#bulk-updates' },
+  { kw: 'Update jewellery prices daily with the gold rate', text: 'Set a daily (or more frequent) sync and turn on Auto-Approve. Every morning\'s rate change reaches every product automatically.', href: '/how-it-works/' },
+  { kw: 'Auto update price with gold on Shopify', text: 'Each variant\'s price follows the gold rate through your own formula: weight × purity × rate + making charges + diamonds.', href: '/guides/how-to-calculate-gold-jewellery-price/' },
+];
+
+export const KLYX_LINKS = [
+  { label: 'KLYX agency home', href: 'https://klyx.agency/' },
+  { label: 'Shopify development', href: 'https://klyx.agency/shopify.html' },
+  { label: 'Website development', href: 'https://klyx.agency/webpage-dev.html' },
+  { label: 'SEO services', href: 'https://klyx.agency/seo.html' },
+  { label: 'Digital marketing', href: 'https://klyx.agency/digital-marketing.html' },
+  { label: 'Social media management', href: 'https://klyx.agency/social-media-management.html' },
+  { label: 'Workflow automation', href: 'https://klyx.agency/workflow-automation.html' },
+  { label: 'Digital advertising', href: 'https://klyx.agency/ads.html' },
+  { label: 'Live gold and silver prices', href: 'https://klyx.agency/gold-silver-prices.html' },
+  { label: 'Socially: AI chat and auto post', href: 'https://klyx.agency/socially-ai-chat-auto-post/' },
+  { label: 'KLYX Bundler', href: 'https://klyx.agency/Bundler/' },
+  { label: 'Projects', href: 'https://klyx.agency/projects.html' },
+  { label: 'Case studies', href: 'https://klyx.agency/case-studies/' },
+  { label: 'Case study: JewelSync live metal pricing', href: 'https://klyx.agency/case-studies/jewelsync-live-metal-pricing-shopify.html' },
+  { label: 'Case study: multi-location gold price sync', href: 'https://klyx.agency/case-studies/gold-price-sync-multi-location-jewelry.html' },
+  { label: 'Case study: Kishani Jewels Shopify store', href: 'https://klyx.agency/case-studies/kishani-jewels-shopify-store-setup.html' },
+  { label: 'Blog', href: 'https://klyx.agency/blog.html' },
+  { label: 'Pricing', href: 'https://klyx.agency/pricings.html' },
+  { label: 'Contact KLYX', href: 'https://klyx.agency/contact.html' },
+];
 
 export const RATE_SOURCES = ['IBJA (India Bullion and Jewellers Association)', 'MintJewels (UAE / Dubai)', 'eBullion', 'other global bullion providers'];
 
@@ -65,6 +117,7 @@ export const FEATURES = [
   { id: 'stop-loss', icon: 'shield', title: 'Stop-loss floor protection', short: 'Set a minimum price per gram for each metal so a market dip never makes you sell below cost.', long: 'Set a floor per metal (for example Gold 24K at ₹5,000/g). If the live rate drops below it, the formula uses the floor instead. A separate Max Price Decrease Cap limits how far any variant can fall in a single sync.' },
   { id: 'smoothing', icon: 'wave', title: 'Volatility smoothing', short: 'A 7-day moving average stops one-day market spikes from whipsawing your retail prices.', long: 'Turn on smoothing and the app feeds a 7-day moving average of the metal rate into your formula. Retail prices still follow the market trend, without jumping around on a single volatile day.' },
   { id: 'multi-currency', icon: 'globe', title: 'Multi-currency and units', short: 'Prices in your store currency using daily Frankfurter FX rates. Switch between grams and troy ounces.', long: "Rates are converted to your Shopify store's base currency using real-time Frankfurter API exchange rates, synced daily. Switch between metric grams and troy ounces in Settings." },
+  { id: 'price-ticker', icon: 'ticker', title: 'Live metal price ticker for your store', short: 'Show live gold, silver and platinum rates on your storefront in a scrolling announcement ticker.', long: 'Add a premium, continuously scrolling metal-price ticker to your Shopify storefront so shoppers see today\'s gold, silver and platinum rates on every page. Watch the setup tutorial in English or Hindi.' },
   { id: 'price-breakup', icon: 'receipt', title: 'Product-page price breakup', short: 'Show customers metal value, making charges, diamonds and tax on the product page (Premium and Elite).', long: 'From the Premium plan, KLYX sets up a price-breakup table on your product page so shoppers see how the price is built: metal weight and rate, making charges, stones or diamonds and tax. Elite adds a fully custom breakup design.' },
 ];
 
@@ -113,6 +166,7 @@ export const FAQ: { group: string; items: QA[] }[] = [
       { q: 'How often are prices updated?', a: SYNC.sentence },
       { q: 'Where do the live gold rates come from?', a: 'Rates come from IBJA (India Bullion and Jewellers Association) for Indian benchmark prices, MintJewels for UAE and Dubai rates, eBullion and other global bullion providers. You can also switch any metal to MANUAL mode and lock your own rate.' },
       { q: 'Can I review prices before they change on my store?', a: 'Yes. By default the app shows a before-and-after preview of every variant with the reason for the change. Turn on Auto-Approve in Settings when you want updates pushed automatically without review.' },
+      { q: 'Can I show live gold rates on my Shopify storefront?', a: 'Yes. Live Metal can add a continuously scrolling live metal-price ticker to your Shopify store, so shoppers see today\'s gold, silver and platinum rates. Video tutorials in English and Hindi show the setup step by step.' },
       { q: 'Which metals are supported?', a: 'Gold 24K, 22K, 18K and 14K, Silver 999 and 925, platinum, palladium and diamonds priced per carat. You can add your own variables for any other stone or material.' },
       { q: 'Does it support multiple currencies?', a: "Yes. Prices are calculated in your Shopify store's base currency using real-time Frankfurter API exchange rates, synced daily. You can work in grams or troy ounces." },
     ],
@@ -130,7 +184,7 @@ export const FAQ: { group: string; items: QA[] }[] = [
   },
 ];
 
-export const HOME_FAQ: QA[] = [...FAQ[0].items, FAQ[1].items[0], FAQ[2].items[1]];
+export const HOME_FAQ: QA[] = FAQ.flatMap((g) => g.items);
 
 export type Competitor = {
   slug: string; name: string; fullName: string; icon: string;

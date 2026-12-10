@@ -1,5 +1,6 @@
 ---
-import { APP, ORG } from '../data/site';
+import Icon from './Icon.astro';
+import { APP, ORG, KLYX_LINKS, VIDEOS } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -8,10 +9,15 @@ const year = new Date().getFullYear();
       <p class="foot-title">{APP.name}</p>
       <p class="muted">The Shopify app that auto-updates jewellery prices from live gold, silver, platinum and diamond rates. Made by <a href={ORG.url} rel="noopener">KLYX</a>, {ORG.location}.</p>
       <a class="btn btn-gold btn-sm" href={APP.installUrl} rel="noopener" target="_blank">Install on Shopify</a>
+      <div class="socials">
+        {ORG.instagram.map((i) => <a href={i.url} rel="noopener me" target="_blank"><Icon name="instagram" size={16} />{i.handle}</a>)}
+        <a href={`https://www.youtube.com/watch?v=${VIDEOS[0].id}`} rel="noopener" target="_blank"><Icon name="youtube" size={16} />YouTube</a>
+        <a href={ORG.github} rel="noopener" target="_blank"><Icon name="github" size={16} />GitHub</a>
+      </div>
     </div>
     <nav aria-label="Product">
       <p class="foot-h">Product</p>
-      <ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/faq/">FAQ</a></li></ul>
+      <ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/#videos">Video tutorials</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/faq/">FAQ</a></li></ul>
     </nav>
     <nav aria-label="Solutions">
       <p class="foot-h">Solutions</p>
@@ -23,11 +29,15 @@ const year = new Date().getFullYear();
     </nav>
     <div>
       <p class="foot-h">Support</p>
-      <ul><li><a href={`mailto:${ORG.email}`}>{ORG.email}</a></li><li><a href={ORG.whatsapp} rel="noopener">WhatsApp {ORG.phone}</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/llms.txt">llms.txt</a></li></ul>
+      <ul><li><a href={`mailto:${ORG.email}`}>{ORG.email}</a></li><li><a href={ORG.whatsapp} rel="noopener">WhatsApp {ORG.phone}</a></li><li><a href={ORG.github} rel="noopener">Read more on GitHub</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/llms.txt">llms.txt</a></li></ul>
     </div>
   </div>
+  <nav class="wrap foot-klyx" aria-label="More from KLYX">
+    <p class="foot-h">More from KLYX</p>
+    <ul>{KLYX_LINKS.map((l) => <li><a href={l.href} rel="noopener">{l.label}</a></li>)}</ul>
+  </nav>
   <div class="wrap foot-base">
-    <p>© {year} KLYX. Shopify is a trademark of Shopify Inc. Competitor names belong to their owners.</p>
+    <p>© {year} <a href={ORG.url} rel="noopener">KLYX</a>. Shopify is a trademark of Shopify Inc. Competitor names belong to their owners.</p>
     <p class="muted">Last updated {APP.updatedHuman}</p>
   </div>
 </footer>

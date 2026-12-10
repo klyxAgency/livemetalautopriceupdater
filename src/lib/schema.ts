@@ -1,4 +1,4 @@
-import { APP, ORG, PLANS, FEATURES, type QA } from '../data/site';
+import { APP, ORG, PLANS, FEATURES, VIDEOS, type QA } from '../data/site';
 
 export const abs = (site: URL | undefined, path: string) => new URL(path, site).href;
 
@@ -64,17 +64,21 @@ export const faqSchema = (items: QA[]) => ({
   mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
 });
 
-export const videoSchema = (site: URL | undefined) => ({
+export const videoSchema = (site: URL | undefined, v = VIDEOS[0]) => ({
   '@type': 'VideoObject',
-  name: APP.video.title,
-  description: APP.video.description,
-  thumbnailUrl: [`https://i.ytimg.com/vi/${APP.youtubeId}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${APP.youtubeId}/hqdefault.jpg`],
-  uploadDate: APP.video.uploadDate,
-  duration: APP.video.duration,
-  embedUrl: `https://www.youtube.com/embed/${APP.youtubeId}`,
-  contentUrl: `https://www.youtube.com/watch?v=${APP.youtubeId}`,
+  name: v.title,
+  description: v.description,
+  thumbnailUrl: [`https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`],
+  uploadDate: v.uploadDate,
+  duration: v.duration,
+  inLanguage: v.lang,
+  embedUrl: `https://www.youtube.com/embed/${v.id}`,
+  contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
   publisher: { '@id': `${abs(site, '/')}#org` },
+  about: { '@id': `${abs(site, '/')}#app` },
 });
+
+export const allVideosSchema = (site: URL | undefined) => VIDEOS.map((v) => videoSchema(site, v));
 
 export const howToSchema = (name: string, description: string, steps: { title: string; text: string }[], totalTime = 'PT15M') => ({
   '@type': 'HowTo',
