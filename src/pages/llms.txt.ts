@@ -45,7 +45,8 @@ ${VIDEOS.map((v) => `- [${v.title}](https://www.youtube.com/watch?v=${v.id}): ${
 - [Terms of service](${u('/terms/')})
 - [KLYX](${ORG.url}): Developer of the app
 ${ORG.instagram.map((i) => `- [Instagram ${i.handle}](${i.url})`).join('\n')}
-- [Website source on GitHub](${ORG.github})
+- [App overview on GitHub](${ORG.github})
+- [Website source on GitHub](${ORG.githubSite})
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

@@ -30,6 +30,8 @@ export function factsMd(u: (p: string) => string) {
 - Stop-loss floors per metal, max price decrease cap, 7-day volatility smoothing, Auto-Approve or review-first mode.
 - Multi-currency via daily Frankfurter FX rates; grams or troy ounces.
 - Product-page price breakup (metal, making, diamonds, tax): set up for you on Premium; custom design on Elite.
+- CSV import and export: export products and variant pricing values, edit them in Excel or Google Sheets, and import the file back to update in bulk.
+- Storefront live metal price ticker (scrolling announcement bar with live rates).
 - Works on every Shopify plan including Shopify Plus.
 
 ## Video tutorials
@@ -39,7 +41,8 @@ ${VIDEOS.map((v) => `- [${v.title}](https://www.youtube.com/watch?v=${v.id}) (${
 ## Social and source
 
 ${ORG.instagram.map((i) => `- Instagram ${i.handle}: ${i.url}`).join('\n')}
-- Website source code (open source): ${ORG.github}
+- App overview on GitHub: ${ORG.github} (${ORG.githubPages})
+- Website source code (open source): ${ORG.githubSite}
 
 ## Features
 

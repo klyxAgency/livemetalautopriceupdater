@@ -35,12 +35,15 @@ export const ORG = {
     { handle: '@jewelsync.klyx', url: 'https://www.instagram.com/jewelsync.klyx/' },
     { handle: '@klyx.agency', url: 'https://www.instagram.com/klyx.agency/' },
   ],
-  github: 'https://github.com/klyxAgency/livemetalautopriceupdater',
+  github: 'https://github.com/klyxAgency/Shopify-App-Live-Metal-Auto-Price-Updater',
+  githubPages: 'https://klyxagency.github.io/Shopify-App-Live-Metal-Auto-Price-Updater/',
+  githubSite: 'https://github.com/klyxAgency/livemetalautopriceupdater',
   sameAs: [
     'https://klyx.agency/',
     'https://apps.shopify.com/live-metal-auto-price-updater',
     'https://www.instagram.com/jewelsync.klyx/',
     'https://www.instagram.com/klyx.agency/',
+    'https://github.com/klyxAgency/Shopify-App-Live-Metal-Auto-Price-Updater',
     'https://github.com/klyxAgency/livemetalautopriceupdater',
   ],
 };
@@ -61,6 +64,7 @@ export const KEYWORD_SOLUTIONS = [
   { kw: 'Shopify jewellery gold rates', text: 'Apply the day\'s jewellery gold rate (IBJA for India, MintJewels for Dubai, or global spot) to every product by karat, weight and making charge.', href: '/shopify-jewellery-gold-rates/' },
   { kw: 'Gold price updater for Shopify', text: 'A bulk gold price updater that pushes thousands of variant prices in seconds through Shopify\'s GraphQL bulk API.', href: '/features/#bulk-updates' },
   { kw: 'Update jewellery prices daily with the gold rate', text: 'Set a daily (or more frequent) sync and turn on Auto-Approve. Every morning\'s rate change reaches every product automatically.', href: '/how-it-works/' },
+  { kw: 'Bulk edit jewellery prices in Excel (CSV)', text: 'Export products to CSV, update weights, karats and making charges in Excel or Google Sheets, then import the file back. Prices recalculate from the live rate.', href: '/guides/bulk-update-jewellery-prices-csv-excel-shopify/' },
   { kw: 'Auto update price with gold on Shopify', text: 'Each variant\'s price follows the gold rate through your own formula: weight × purity × rate + making charges + diamonds.', href: '/guides/how-to-calculate-gold-jewellery-price/' },
 ];
 
@@ -113,6 +117,7 @@ export const FEATURES = [
   { id: 'auto-sync', icon: 'sync', title: 'Automatic Shopify price sync', short: 'Prices sync to Shopify every 10 minutes to 24 hours, or every 2 or 5 minutes on Elite. Auto-Approve or review first.', long: 'Choose a sync schedule from every 10 minutes to once a day on every plan (every 2 or 5 minutes on Elite). Turn on Auto-Approve for hands-off updates, or review a before-and-after diff of every variant before anything is pushed.' },
   { id: 'formula-builder', icon: 'formula', title: 'Visual formula builder', short: 'Price by weight × purity × live rate + making charge + diamonds. Use your own variables and see a live preview.', long: 'Build any pricing expression from your own variables (metal weight, purity, making charge, wastage, stone weight, hallmark charge) and system variables such as gold24kPricePerGram. The live preview shows the real price with today\'s rate as you type.' },
   { id: 'variant-editor', icon: 'grid', title: 'Built-in Variant Editor', short: 'Enter weight, karat, making charge and diamond carats per variant inside the app. No metafield setup.', long: 'A spreadsheet-style editor lists every variant of every assigned product with a column for each formula variable. The new price calculates as you type, rows with missing values are flagged and skipped, and one click saves and pushes everything to Shopify.' },
+  { id: 'csv-import-export', icon: 'csv', title: 'CSV import and export (Excel)', short: 'Export your products to CSV, update weights, karats and making charges in Excel, then import the file back.', long: 'Export your product and variant list with its pricing values (metal weight, purity, making charge, diamond carats) to a CSV file. Edit hundreds of rows at once in Excel or Google Sheets, then import the file back into Live Metal. The values update in bulk and prices recalculate from the live metal rate, so large catalogues can be set up in minutes instead of row by row.' },
   { id: 'bulk-updates', icon: 'bolt', title: '90× faster bulk updates', short: "Shopify's GraphQL bulk API pushes thousands of variant prices in seconds, not minutes.", long: "Older apps update prices one REST call at a time. Live Metal batches changes through Shopify's GraphQL bulk mutations, which are up to 90× faster, so even large catalogues are repriced in seconds." },
   { id: 'stop-loss', icon: 'shield', title: 'Stop-loss floor protection', short: 'Set a minimum price per gram for each metal so a market dip never makes you sell below cost.', long: 'Set a floor per metal (for example Gold 24K at ₹5,000/g). If the live rate drops below it, the formula uses the floor instead. A separate Max Price Decrease Cap limits how far any variant can fall in a single sync.' },
   { id: 'smoothing', icon: 'wave', title: 'Volatility smoothing', short: 'A 7-day moving average stops one-day market spikes from whipsawing your retail prices.', long: 'Turn on smoothing and the app feeds a 7-day moving average of the metal rate into your formula. Retail prices still follow the market trend, without jumping around on a single volatile day.' },
@@ -174,6 +179,8 @@ export const FAQ: { group: string; items: QA[] }[] = [
   {
     group: 'Setup and plans',
     items: [
+      { q: 'Can I import and export jewellery product data with CSV or Excel?', a: 'Yes. Live Metal supports CSV import and export. Export your products and variants with their weight, purity, making charge and diamond carats, edit them in Excel or Google Sheets, and import the file back. Values update in bulk and prices recalculate from the live metal rate.' },
+      { q: 'How do I bulk update gold weights for hundreds of Shopify variants?', a: 'Export the variant list from Live Metal as a CSV file, fill in or change the metal weight, karat and making charge columns in Excel, and import the CSV back. Every variant is updated in one step and repriced from the live gold rate, with no product-by-product editing.' },
       { q: 'Do I need to set up Shopify metafields?', a: 'No. Weight, purity, making charge and diamond carats are entered in the app\'s own Variant Editor and stored securely inside the app, so there is no metafield setup. Bidirectional metafield sync is available if you already keep data in metafields.' },
       { q: 'How much does Live Metal cost?', a: 'Standard is $9.99/month for up to 3,000 variants, Premium is $14.99/month for unlimited variants and a product-page price breakup, and Elite is $49.99/month for 2- and 5-minute sync and API access. Every plan has a 7-day free trial, needs no credit card to start and is month-to-month.' },
       { q: 'What counts toward the 3,000 variant limit?', a: 'Only variants assigned to a pricing formula inside the app. Products you do not price with Live Metal do not count. Premium removes the limit.' },
