@@ -60,4 +60,4 @@ Data from each app's public Shopify App Store listing, checked 7 December 2026. 
 - **nFusion** if you are a large bullion dealer that already uses nFusion's data services and only sells coins and bars at spot plus a premium.
 - **MetalIQ** if you only need nightly updates and like its fixed "weigh once" model.
 
-For head-to-head detail, see the full [Shopify gold price app comparison](/compare/), or individual pages: [vs MetalIQ](/compare/live-metal-vs-metaliq/), [vs GoldSync](/compare/live-metal-vs-goldsync/), [vs GPE](/compare/live-metal-vs-gpe/), [vs nFusion](/compare/live-metal-vs-nfusion/), [vs Gold Feed](/compare/live-metal-vs-gold-feed/).
+For head-to-head detail, see the full [Shopify gold price app comparison](/compare/), or individual pages: [vs MetalIQ](/compare/live-metal-auto-price-updater-vs-metaliq/), [vs GoldSync](/compare/live-metal-auto-price-updater-vs-goldsync/), [vs GPE](/compare/live-metal-auto-price-updater-vs-gpe/), [vs nFusion](/compare/live-metal-auto-price-updater-vs-nfusion/), [vs Gold Feed](/compare/live-metal-auto-price-updater-vs-gold-feed/).

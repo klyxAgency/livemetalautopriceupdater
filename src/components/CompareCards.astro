@@ -8,8 +8,8 @@ const { exclude } = Astro.props;
 <div class="vs-grid">
   {COMPETITORS.filter((c) => c.slug !== exclude).map((c, i) => (
     <a class="vs-card glow reveal" href={`/compare/${c.slug}/`} style={`--d:${i * 70}ms`}>
-      <Image src={icons[`../assets/compare/${c.icon}`].default} alt="" width={44} height={44} class="vs-ic" />
-      <span class="vs-t">Live Metal vs {c.name}</span>
+      <Image src={icons[`../assets/compare/${c.icon}`].default} alt={`${c.fullName} Shopify app icon`} width={44} height={44} class="vs-ic" />
+      <span class="vs-t">Live Metal Auto Price Updater vs {c.name}</span>
       <span class="vs-s">Automatic updates: <b>$9.99</b> vs ${c.autoPrice}/mo</span>
       <span class="vs-save">Save ${saving(c.autoPrice).toLocaleString('en-US')}/yr →</span>
     </a>

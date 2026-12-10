@@ -15,41 +15,41 @@ const { c } = Astro.props as { c: Competitor };
 const icons = import.meta.glob<{ default: ImageMetadata }>('../../assets/compare/*', { eager: true });
 const save = saving(c.autoPrice);
 const faq = [
-  { q: `Is Live Metal a good ${c.name} alternative?`, a: `Yes. Live Metal includes automatic price updates from $9.99/month, against $${c.autoPrice}/month for ${c.name}'s cheapest automatic plan, saving about $${save.toLocaleString('en-US')} a year. It syncs as often as every 10 minutes (every 2 minutes on Elite) and includes stop-loss protection on every plan.` },
-  { q: `Which is cheaper, Live Metal or ${c.name}?`, a: `Live Metal. Automatic updates cost $9.99/month with Live Metal and $${c.autoPrice}/month with ${c.name} (${c.autoPlan} plan), based on App Store listings checked ${APP.compareCheckedHuman}.` },
-  { q: 'How often does Live Metal update prices?', a: SYNC.sentence },
-  { q: `Can I switch from ${c.name} to Live Metal?`, a: `Yes. Install Live Metal, recreate your pricing formula in the Formula Builder and enter variant weights in the Variant Editor. KLYX offers free setup assistance on every plan, and there is a ${APP.trialDays}-day free trial.` },
+  { q: `Is Live Metal Auto Price Updater a good ${c.name} alternative?`, a: `Yes. Live Metal Auto Price Updater includes automatic price updates from $9.99/month, against $${c.autoPrice}/month for ${c.name}'s cheapest automatic plan, saving about $${save.toLocaleString('en-US')} a year. It syncs as often as every 10 minutes (every 2 minutes on Elite) and includes stop-loss protection on every plan.` },
+  { q: `Which is cheaper, Live Metal Auto Price Updater or ${c.name}?`, a: `Live Metal Auto Price Updater. Automatic updates cost $9.99/month with Live Metal Auto Price Updater and $${c.autoPrice}/month with ${c.name} (${c.autoPlan} plan), based on App Store listings checked ${APP.compareCheckedHuman}.` },
+  { q: 'How often does Live Metal Auto Price Updater update prices?', a: SYNC.sentence },
+  { q: `Can I switch from ${c.name} to Live Metal Auto Price Updater?`, a: `Yes. Install Live Metal Auto Price Updater, recreate your pricing formula in the Formula Builder and enter variant weights in the Variant Editor. KLYX offers free setup assistance on every plan, and there is a ${APP.trialDays}-day free trial.` },
 ];
 ---
-<Base title={`Live Metal vs ${c.name}: Best ${c.name} Alternative for Shopify`} description={`Live Metal vs ${c.name}: automatic gold price updates for $9.99 vs ${c.autoPrice}/mo. Compare sync speed, formulas and stop-loss. Save ${save.toLocaleString('en-US')}/yr.`} ogImage="/og/compare.png"
-  crumbs={[{ name: 'Compare', href: '/compare/' }, { name: `Live Metal vs ${c.name}`, href: `/compare/${c.slug}/` }]} schema={[faqSchema(faq)]}>
+<Base title={`Live Metal Auto Price Updater vs ${c.name}: Best ${c.name} Alternative for Shopify`} description={`Live Metal Auto Price Updater vs ${c.name}: automatic gold price updates for $9.99 vs ${c.autoPrice}/mo. Compare sync speed, formulas and stop-loss. Save ${save.toLocaleString('en-US')}/yr.`} ogImage="/og/compare.png"
+  crumbs={[{ name: 'Compare', href: '/compare/' }, { name: `Live Metal Auto Price Updater vs ${c.name}`, href: `/compare/${c.slug}/` }]} schema={[faqSchema(faq)]}>
   <section class="page-hero wrap">
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px" class="reveal">
-      <Image src={icons['../../assets/compare/live-metal.jpg'].default} alt="Live Metal" width={56} height={56} style="border-radius:14px" />
+      <Image src={icons['../../assets/compare/live-metal.jpg'].default} alt="Live Metal Auto Price Updater" width={56} height={56} style="border-radius:14px" />
       <span class="gold" style="font-family:var(--display);font-weight:700;font-size:1.4rem">VS</span>
       <Image src={icons[`../../assets/compare/${c.icon}`].default} alt={c.name} width={56} height={56} style="border-radius:14px" />
     </div>
-    <h1 data-split>Live Metal vs {c.name}</h1>
+    <h1 data-split>Live Metal Auto Price Updater vs {c.name}</h1>
     <p class="lead answer">{c.summary}</p>
     <div class="kpis">
       <div class="kpi glow reveal"><b class="gold">$9.99 vs ${c.autoPrice}</b><span>Automatic updates / month</span></div>
       <div class="kpi glow reveal" style="--d:80ms"><b class="gold">10 min vs {c.sync}</b><span>Price sync from $9.99</span></div>
       <div class="kpi glow reveal" style="--d:160ms"><b class="gold">${save.toLocaleString('en-US')}</b><span>Saved per year</span></div>
     </div>
-    <div class="btn-row" style="margin-top:28px"><a class="btn btn-gold magnetic" href={APP.installUrl} rel="noopener" target="_blank">Install Live Metal free</a><a class="btn btn-ghost" href="#scorecard">See the scorecard</a></div>
+    <div class="btn-row" style="margin-top:28px"><a class="btn btn-gold magnetic" href={APP.installUrl} rel="noopener" target="_blank">Install Live Metal Auto Price Updater free</a><a class="btn btn-ghost" href="#scorecard">See the scorecard</a></div>
   </section>
   <section class="wrap section-sm" id="scorecard">
-    <h2 class="reveal">Live Metal vs {c.name} scorecard</h2>
+    <h2 class="reveal">Live Metal Auto Price Updater vs {c.name} scorecard</h2>
     <div class="table-wrap reveal"><table>
       <caption>From each app's public Shopify App Store listing, checked {APP.compareCheckedHuman}.</caption>
-      <thead><tr><th></th><th class="win">Live Metal</th><th>{c.name}</th></tr></thead>
+      <thead><tr><th></th><th class="win">Live Metal Auto Price Updater</th><th>{c.name}</th></tr></thead>
       <tbody>{c.rows.map((r) => <tr><td><strong>{r[0]}</strong></td><td class="win">{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
     </table></div>
   </section>
   <section class="wrap section-sm">
     <h2 class="reveal">What automatic pricing costs per year</h2>
-    <div class="bars card glow reveal" role="img" aria-label={`Yearly cost: Live Metal $${LM_YEARLY}, ${c.name} $${yearly(c.autoPrice)}`}>
-      <div class="bar us"><span>Live Metal</span><div class="bar-track"><div class="bar-fill" style={`--w:${(LM_YEARLY / yearly(c.autoPrice)) * 100}%`}></div></div><b>${LM_YEARLY}</b></div>
+    <div class="bars card glow reveal" role="img" aria-label={`Yearly cost: Live Metal Auto Price Updater $${LM_YEARLY}, ${c.name} $${yearly(c.autoPrice)}`}>
+      <div class="bar us"><span>Live Metal Auto Price Updater</span><div class="bar-track"><div class="bar-fill" style={`--w:${(LM_YEARLY / yearly(c.autoPrice)) * 100}%`}></div></div><b>${LM_YEARLY}</b></div>
       <div class="bar"><span>{c.name}</span><div class="bar-track"><div class="bar-fill" style="--w:100%"></div></div><b>${yearly(c.autoPrice).toLocaleString('en-US')}</b></div>
     </div>
     <p class="note" style="margin-top:12px">Cheapest plan where prices update on their own ({c.name}: {c.autoPlan}), billed monthly for 12 months.</p>
@@ -57,13 +57,13 @@ const faq = [
   <section class="wrap section-sm">
     <h2 class="reveal">Plans side by side</h2>
     <div class="grid grid-2">
-      <div class="card glow reveal"><h3>Live Metal</h3><div class="table-wrap"><table style="min-width:0"><tbody>{PLANS.map((p) => <tr><td><strong>{p.name}</strong></td><td>${p.price}/mo</td><td class="muted">{p.blurb}</td></tr>)}</tbody></table></div></div>
+      <div class="card glow reveal"><h3>Live Metal Auto Price Updater</h3><div class="table-wrap"><table style="min-width:0"><tbody>{PLANS.map((p) => <tr><td><strong>{p.name}</strong></td><td>${p.price}/mo</td><td class="muted">{p.blurb}</td></tr>)}</tbody></table></div></div>
       <div class="card glow reveal" style="--d:100ms"><h3>{c.fullName}</h3><div class="table-wrap"><table style="min-width:0"><tbody>{c.plans.map((p) => <tr><td><strong>{p[0]}</strong></td><td>{p[1]}</td><td class="muted">{p[2]}</td></tr>)}</tbody></table></div></div>
     </div>
     {c.guide && <p style="margin-top:20px">Read more: <a href={c.guide.url} rel="noopener">{c.guide.title}</a></p>}
   </section>
   <section class="wrap wrap-narrow section-sm"><Faq items={faq} title="Frequently asked questions" /></section>
-  <section class="wrap section-sm"><h2 class="reveal">Compare Live Metal with other apps</h2><CompareCards exclude={c.slug} /><p style="margin-top:20px"><a href="/compare/">All six apps in one table →</a></p></section>
+  <section class="wrap section-sm"><h2 class="reveal">Compare Live Metal Auto Price Updater with other apps</h2><CompareCards exclude={c.slug} /><p style="margin-top:20px"><a href="/compare/">All six apps in one table →</a></p></section>
   <section class="wrap wrap-narrow"><p class="note">Competitor details are taken from {c.name}'s public Shopify App Store listing on {APP.compareCheckedHuman}. Prices are in USD and may change. {c.fullName} is a trademark of its owner; KLYX is not affiliated with it.</p></section>
   <Cta />
 </Base>

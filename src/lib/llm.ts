@@ -60,8 +60,8 @@ ${PLANS.map((p) => `### ${p.name} · $${p.price}/month\n${p.features.map((f) => 
 
 | App | Automatic updates from | Yearly cost (automatic) | Sync |
 |---|---|---|---|
-| Live Metal | $9.99/mo | $${LM_YEARLY} | 10 min – 24 h (2 min on Elite) |
-${COMPETITORS.map((c) => `| ${c.fullName} | $${c.autoPrice}/mo (${c.autoPlan}) | $${yearly(c.autoPrice)} (Live Metal saves $${saving(c.autoPrice)}) | ${c.sync} |`).join('\n')}
+| Live Metal Auto Price Updater | $9.99/mo | $${LM_YEARLY} | 10 min – 24 h (2 min on Elite) |
+${COMPETITORS.map((c) => `| ${c.fullName} | $${c.autoPrice}/mo (${c.autoPlan}) | $${yearly(c.autoPrice)} (Live Metal Auto Price Updater saves $${saving(c.autoPrice)}) | ${c.sync} |`).join('\n')}
 
 ## FAQ
 

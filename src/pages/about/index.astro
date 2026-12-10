@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { APP, ORG, KLYX_LINKS } from '../../data/site';
+import { abs } from '../../lib/schema';
+
+const root = abs(Astro.site, '/');
+const url = abs(Astro.site, '/about/');
+const schema = [{
+  '@type': 'AboutPage',
+  '@id': `${url}#about`,
+  url,
+  name: `About KLYX, the team behind ${APP.name}`,
+  mainEntity: { '@id': `${root}#org` },
+  about: { '@id': `${root}#app` },
+}];
+---
+<Base title={`About KLYX | The Team Behind ${APP.name}`} description={`KLYX is the Dehradun, India agency that builds and supports ${APP.name}, the Shopify app that auto-updates jewellery prices from live metal rates.`}
+  crumbs={[{ name: 'About', href: '/about/' }]} schema={schema}>
+  <article class="wrap section-sm prose" id="team">
+    <img src="/klyx-logo.png" alt="KLYX logo" width="96" height="96" style="border-radius:16px;margin-bottom:20px" />
+    <h1>About KLYX, the team behind {APP.name}</h1>
+    <p class="lead">{APP.name} is built, written and supported by <strong>KLYX</strong>, a Shopify development and SEO agency based in {ORG.location}. Every guide, comparison and FAQ on this site is written by the KLYX team that develops the app.</p>
+
+    <h2>What we do</h2>
+    <p>KLYX builds Shopify apps and stores for jewellers. We created {APP.name} (formerly JewelSync and Live Metal Bulk Price Updater) after seeing jewellery merchants re-price hundreds of products by hand every time gold moved. The app now recalculates every variant from live gold, silver, platinum and diamond rates using each store's own formula.</p>
+
+    <h2>Who writes this site</h2>
+    <p>The guides on this site are written and reviewed by the KLYX product team: the same people who build the pricing engine, answer support tickets and help merchants set up their formulas. Prices, plans and competitor data are checked against the Shopify App Store before publishing, and each guide shows its last-updated date.</p>
+
+    <h2>Contact</h2>
+    <ul>
+      <li>Email: <a href={`mailto:${ORG.email}`}>{ORG.email}</a></li>
+      <li>Phone and WhatsApp: <a href={ORG.whatsapp} rel="noopener" target="_blank">{ORG.phone}</a></li>
+      <li>Website: <a href={ORG.url} rel="noopener" target="_blank">klyx.agency</a></li>
+      {ORG.instagram.map((i) => <li>Instagram: <a href={i.url} rel="noopener me" target="_blank">{i.handle}</a></li>)}
+      <li>GitHub: <a href={ORG.github} rel="noopener me" target="_blank">Live Metal Auto Price Updater repository</a></li>
+    </ul>
+
+    <h2>More from KLYX</h2>
+    <ul>{KLYX_LINKS.slice(0, 8).map((l) => <li><a href={l.href} rel="noopener" target="_blank">{l.label}</a></li>)}</ul>
+  </article>
+</Base>

@@ -61,23 +61,33 @@ const schema = [faqSchema(faq), { '@type': 'WebApplication', name: 'Gold Jewelle
   <Cta />
 </Base>
 <script>
-  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
-  const n = (id: string) => Math.max(0, parseFloat($(id).value) || 0);
+  // Every input is sanitised: empty, negative, NaN or absurdly large values become safe numbers,
+  // and a missing element or unsupported currency never throws.
+  const MAX = 1e12;
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement | null;
+  const n = (id: string) => { const v = parseFloat($(id)?.value ?? ''); return Number.isNaN(v) ? 0 : Math.min(MAX, Math.max(0, v)); };
+  const fmtFor = (cur: string) => {
+    try { return new Intl.NumberFormat(cur === 'INR' ? 'en-IN' : 'en-US', { style: 'currency', currency: cur, maximumFractionDigits: 0 }); }
+    catch { return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }); }
+  };
   function calc() {
-    const cur = $('cur').value;
-    const f = new Intl.NumberFormat(cur === 'INR' ? 'en-IN' : 'en-US', { style: 'currency', currency: cur, maximumFractionDigits: 0 });
-    const w = n('w'), p = parseFloat($('p').value), r = n('r');
+    if (!$('o-total')) return;
+    const f = fmtFor($('cur')?.value || 'INR');
+    const w = n('w'), p = Math.min(1, n('p')), r = n('r');
     const metal = w * p * r;
-    const mt = $('mt').value, m = n('m');
+    const mt = $('mt')?.value, m = n('m');
     const make = mt === 'pct' ? metal * m / 100 : mt === 'pg' ? w * m : m;
     const dia = n('dc') * n('dr');
     const st = n('s');
     const sub = metal + make + dia + st;
     const tax = sub * n('t') / 100;
-    const set = (id: string, v: number) => { $(id).textContent = f.format(v); };
+    const set = (id: string, v: number) => { const el = $(id); if (el) el.textContent = f.format(Number.isFinite(v) ? v : 0); };
     set('o-metal', metal); set('o-make', make); set('o-dia', dia); set('o-st', st); set('o-sub', sub); set('o-tax', tax); set('o-total', sub + tax);
-    $('o-formula').textContent = `${w} g × ${p} × ${r} + making + ${n('dc')} ct × ${n('dr')} + ${st} + ${n('t')}% tax`;
+    const fo = $('o-formula');
+    if (fo) fo.textContent = `${w} g × ${p} × ${r} + making + ${n('dc')} ct × ${n('dr')} + ${st} + ${n('t')}% tax`;
   }
-  document.getElementById('calc')?.addEventListener('input', calc);
-  calc();
+  const safeCalc = () => { try { calc(); } catch (e) { console.error('calculator', e); } };
+  document.getElementById('calc')?.addEventListener('input', safeCalc);
+  document.getElementById('calc')?.addEventListener('change', safeCalc);
+  safeCalc();
 </script>

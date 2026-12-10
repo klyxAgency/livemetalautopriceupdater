@@ -17,21 +17,21 @@ const rows: [string, string, ...string[]][] = [
 ];
 const faq = [
   { q: 'What is the best Shopify gold price updater app?', a: 'Live Metal Auto Price Updater offers the most for the price: automatic updates, custom formulas with making charges and diamonds, stop-loss protection and per-minute rates from IBJA, MintJewels and eBullion, from $9.99/month. Other apps charge $29.99 to $150/month for automatic updates.' },
-  { q: 'What is the cheapest Shopify app with automatic gold price updates?', a: `Live Metal, at $9.99/month. Based on App Store listings checked ${APP.compareCheckedHuman}, the next cheapest automatic plans are GoldSync at $29.99, MetalIQ at $39, GPE at $39.99, Gold Feed at $50 and nFusion at $150 per month.` },
-  { q: 'Which Shopify gold price apps support IBJA and UAE rates?', a: 'Live Metal fetches IBJA benchmark rates for India and MintJewels rates for the UAE, alongside eBullion and other providers, every minute. MetalIQ lists IBJA only.' },
+  { q: 'What is the cheapest Shopify app with automatic gold price updates?', a: `Live Metal Auto Price Updater, at $9.99/month. Based on App Store listings checked ${APP.compareCheckedHuman}, the next cheapest automatic plans are GoldSync at $29.99, MetalIQ at $39, GPE at $39.99, Gold Feed at $50 and nFusion at $150 per month.` },
+  { q: 'Which Shopify gold price apps support IBJA and UAE rates?', a: 'Live Metal Auto Price Updater fetches IBJA benchmark rates for India and MintJewels rates for the UAE, alongside eBullion and other providers, every minute. MetalIQ lists IBJA only.' },
 ];
 ---
-<Base title="Best Shopify Gold Price Updater Apps (2026) Compared | Live Metal" description="Live Metal vs MetalIQ, GoldSync, GPE, nFusion and Gold Feed: what automatic jewellery pricing costs, how often each app syncs and which features you get." ogImage="/og/compare.png" crumbs={[{ name: 'Compare', href: '/compare/' }]} schema={[faqSchema(faq)]}>
+<Base title="Best Shopify Gold Price Updater Apps (2026) Compared | Live Metal Auto Price Updater" description="Live Metal Auto Price Updater vs MetalIQ, GoldSync, GPE, nFusion and Gold Feed: what automatic jewellery pricing costs, how often each app syncs and which features you get." ogImage="/og/compare.png" crumbs={[{ name: 'Compare', href: '/compare/' }]} schema={[faqSchema(faq)]}>
   <section class="page-hero wrap">
     <p class="eyebrow">Compare</p>
     <h1 data-split>Best Shopify gold price updater apps, <span class="gold">compared</span></h1>
-    <p class="lead answer">Live Metal automates Shopify jewellery pricing from $9.99/month. MetalIQ, GoldSync, GPE, nFusion and Gold Feed charge $29.99 to $150/month for automatic updates. Here is how all six compare on cost, sync speed and features.</p>
+    <p class="lead answer">Live Metal Auto Price Updater automates Shopify jewellery pricing from $9.99/month. MetalIQ, GoldSync, GPE, nFusion and Gold Feed charge $29.99 to $150/month for automatic updates. Here is how all six compare on cost, sync speed and features.</p>
     <p class="note">Updated {APP.compareCheckedHuman} from each app's public Shopify App Store listing.</p>
   </section>
   <section class="wrap section-sm">
     <div class="table-wrap reveal"><table>
       <caption>Prices in USD. Yearly cost = cheapest automatic plan × 12, billed monthly.</caption>
-      <thead><tr><th></th><th class="win">Live Metal</th>{COMPETITORS.map((c) => <th>{c.name}</th>)}</tr></thead>
+      <thead><tr><th></th><th class="win">Live Metal Auto Price Updater</th>{COMPETITORS.map((c) => <th>{c.name}</th>)}</tr></thead>
       <tbody>{rows.map((r) => <tr><td><strong>{r[0]}</strong></td><td class="win">{r[1]}</td>{r.slice(2).map((v) => <td>{v}</td>)}</tr>)}</tbody>
     </table></div>
   </section>

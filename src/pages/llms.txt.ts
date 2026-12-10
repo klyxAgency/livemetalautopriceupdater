@@ -31,8 +31,8 @@ ${guides.map((g) => `- [${g.data.title}](${u(`/guides/${g.id}/`)}): ${g.data.ans
 
 ## Comparisons
 
-- [All Shopify gold price apps compared](${u('/compare/')}): Live Metal vs MetalIQ, GoldSync, GPE, nFusion and Gold Feed
-${COMPETITORS.map((c) => `- [Live Metal vs ${c.name}](${u(`/compare/${c.slug}/`)}): Automatic updates $9.99 vs $${c.autoPrice}/month`).join('\n')}
+- [All Shopify gold price apps compared](${u('/compare/')}): Live Metal Auto Price Updater vs MetalIQ, GoldSync, GPE, nFusion and Gold Feed
+${COMPETITORS.map((c) => `- [Live Metal Auto Price Updater vs ${c.name}](${u(`/compare/${c.slug}/`)}): Automatic updates $9.99 vs $${c.autoPrice}/month`).join('\n')}
 
 ## Videos
 

@@ -201,7 +201,7 @@ export type Competitor = {
 
 export const COMPETITORS: Competitor[] = [
   {
-    slug: 'live-metal-vs-metaliq', name: 'MetalIQ', fullName: 'MetalIQ: Jewellery Gold Rates', icon: 'metaliq.jpg', autoPrice: 39, autoPlan: 'Studio', sync: 'Nightly',
+    slug: 'live-metal-auto-price-updater-vs-metaliq', name: 'MetalIQ', fullName: 'MetalIQ: Jewellery Gold Rates', icon: 'metaliq.jpg', autoPrice: 39, autoPlan: 'Studio', sync: 'Nightly',
     summary: 'MetalIQ uses a fixed "weigh once" model and updates nightly on its $39/mo Studio plan. Live Metal syncs as often as every 10 minutes from $9.99 and lets you write your own formula.',
     rows: [
       ['Automatic price updates', 'From $9.99/mo', 'From $39/mo (Studio)'],
@@ -217,7 +217,7 @@ export const COMPETITORS: Competitor[] = [
     guide: { title: 'MetalIQ alternative: automatic gold pricing from $9.99', url: 'https://klyx.agency/blog/metaliq-alternative-shopify.html' },
   },
   {
-    slug: 'live-metal-vs-goldsync', name: 'GoldSync', fullName: 'GoldSync: Live Gold Price', icon: 'goldsync.jpg', autoPrice: 29.99, autoPlan: 'Advanced', sync: 'Every 12 hours',
+    slug: 'live-metal-auto-price-updater-vs-goldsync', name: 'GoldSync', fullName: 'GoldSync: Live Gold Price', icon: 'goldsync.jpg', autoPrice: 29.99, autoPlan: 'Advanced', sync: 'Every 12 hours',
     summary: "GoldSync's $9.99 plan only offers one-click manual updates; automation starts at $29.99/mo with a 12-hour sync. Live Metal automates from $9.99 with stop-loss included.",
     rows: [
       ['Automatic price updates', 'From $9.99/mo', 'From $29.99/mo (Advanced)'],
@@ -233,7 +233,7 @@ export const COMPETITORS: Competitor[] = [
     guide: { title: 'GoldSync alternative: automation at the same $9.99', url: 'https://klyx.agency/blog/goldsync-alternative-shopify.html' },
   },
   {
-    slug: 'live-metal-vs-gpe', name: 'GPE', fullName: 'GPE: Live Gold Price Editor', icon: 'gpe.jpg', autoPrice: 39.99, autoPlan: 'Advanced', sync: 'Not stated',
+    slug: 'live-metal-auto-price-updater-vs-gpe', name: 'GPE', fullName: 'GPE: Live Gold Price Editor', icon: 'gpe.jpg', autoPrice: 39.99, autoPlan: 'Advanced', sync: 'Not stated',
     summary: 'GPE starts at $15.99/mo with manual updates and needs the $39.99/mo Advanced plan for automation and stop-loss. Live Metal includes both from $9.99 and adds IBJA and UAE rates.',
     rows: [
       ['Starting price', '$9.99/mo', '$15.99/mo'],
@@ -249,7 +249,7 @@ export const COMPETITORS: Competitor[] = [
     guide: { title: 'GPE Live Gold Price Editor alternative', url: 'https://klyx.agency/blog/gpe-live-gold-price-editor-alternative.html' },
   },
   {
-    slug: 'live-metal-vs-nfusion', name: 'nFusion', fullName: 'Precious Metal Product Prices (nFusion)', icon: 'nfusion.jpg', autoPrice: 150, autoPlan: 'Basic', sync: 'Delayed spot',
+    slug: 'live-metal-auto-price-updater-vs-nfusion', name: 'nFusion', fullName: 'Precious Metal Product Prices (nFusion)', icon: 'nfusion.jpg', autoPrice: 150, autoPlan: 'Basic', sync: 'Delayed spot',
     summary: 'nFusion is built for bullion dealers, with delayed spot prices from $150/mo and real-time prices at $250/mo. Live Metal is built for jewellery (purity, making, diamonds) from $9.99.',
     rows: [
       ['Starting price', '$9.99/mo', '$150/mo'],
@@ -263,7 +263,7 @@ export const COMPETITORS: Competitor[] = [
     guide: { title: 'Jewellery store vs bullion dealer: which app fits?', url: 'https://klyx.agency/blog/jewellery-store-vs-bullion-dealer-metal-pricing-app.html' },
   },
   {
-    slug: 'live-metal-vs-gold-feed', name: 'Gold Feed', fullName: 'Precious Metals Price Updater (Gold Feed)', icon: 'gold-feed.png', autoPrice: 50, autoPlan: 'Monthly', sync: 'Every few minutes',
+    slug: 'live-metal-auto-price-updater-vs-gold-feed', name: 'Gold Feed', fullName: 'Precious Metals Price Updater (Gold Feed)', icon: 'gold-feed.png', autoPrice: 50, autoPlan: 'Monthly', sync: 'Every few minutes',
     summary: 'Gold Feed has a single $50/mo plan. Live Metal automates from $9.99, adds making charges and diamonds to the formula, and offers 2-minute sync on Elite.',
     rows: [
       ['Starting price', '$9.99/mo', '$50/mo'],

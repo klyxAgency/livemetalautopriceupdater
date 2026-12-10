@@ -19,7 +19,7 @@ const schema = [
   howToSchema('How to automatically update Shopify jewellery prices with live gold rates', 'Set up Live Metal Auto Price Updater so every jewellery variant is repriced from the live gold rate.', STEPS),
 ];
 const ticker = ['Gold 24K', 'Gold 22K', 'Gold 18K', 'Gold 14K', 'Silver 925', 'Silver 999', 'Platinum', 'Palladium', 'Diamonds / ct', 'IBJA India', 'MintJewels UAE', 'eBullion', 'GraphQL bulk sync', 'Stop-loss floors'];
-const bars = [{ name: 'Live Metal', v: LM_YEARLY, us: true }, ...COMPETITORS.map((c) => ({ name: c.name, v: yearly(c.autoPrice), us: false }))].sort((a, b) => a.v - b.v);
+const bars = [{ name: 'Live Metal Auto Price Updater', v: LM_YEARLY, us: true }, ...COMPETITORS.map((c) => ({ name: c.name, v: yearly(c.autoPrice), us: false }))].sort((a, b) => a.v - b.v);
 const max = Math.max(...bars.map((b) => b.v));
 const [mainVideo, ...moreVideos] = VIDEOS;
 ---
@@ -70,25 +70,6 @@ const [mainVideo, ...moreVideos] = VIDEOS;
     </div>
   </section>
 
-  <!-- KEYWORD SOLUTIONS: one card per target search query -->
-  <section class="section" id="solutions">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="eyebrow">What jewellers search for</p>
-        <h2>One app for every way you automate gold pricing on Shopify</h2>
-      </div>
-      <div class="grid grid-3">
-        {KEYWORD_SOLUTIONS.map((k, i) => (
-          <a class="kw-card card glow reveal" href={k.href} style={`--d:${(i % 3) * 80}ms`}>
-            <h3>{k.kw}</h3>
-            <p>{k.text}</p>
-            <span>Learn more →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- ALL FEATURES -->
   <section class="section" id="features">
     <div class="wrap">
@@ -106,6 +87,25 @@ const [mainVideo, ...moreVideos] = VIDEOS;
         ))}
       </div>
       <p class="center" style="margin-top:28px"><a class="btn btn-ghost" href="/features/">Feature details and screenshots <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <!-- KEYWORD SOLUTIONS: one card per target search query -->
+  <section class="section" id="solutions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">What jewellers search for</p>
+        <h2>One app for every way you automate gold pricing on Shopify</h2>
+      </div>
+      <div class="grid grid-3">
+        {KEYWORD_SOLUTIONS.map((k, i) => (
+          <a class="kw-card card glow reveal" href={k.href} style={`--d:${(i % 3) * 80}ms`}>
+            <h3>{k.kw}</h3>
+            <p>{k.text}</p>
+            <span>Learn more →</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 

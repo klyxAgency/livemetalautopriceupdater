@@ -31,7 +31,7 @@ const schema: Record<string, unknown>[] = [
     wordCount: words,
     keywords: d.keywords.join(', '),
     inLanguage: 'en',
-    author: { '@type': 'Organization', name: 'KLYX', url: 'https://klyx.agency/' },
+    author: { '@type': 'Organization', '@id': `${abs(Astro.site, '/')}#org`, name: 'KLYX', url: abs(Astro.site, '/about/') },
     publisher: { '@id': `${abs(Astro.site, '/')}#org` },
     mainEntityOfPage: { '@id': `${url}#webpage` },
     about: { '@id': `${abs(Astro.site, '/')}#app` },
@@ -48,7 +48,7 @@ if (d.howto) schema.push(howToSchema(d.title, d.description, d.howto));
         <header class="reveal">
           <p class="eyebrow">Guide</p>
           <h1 style="font-size:clamp(1.9rem,5vw,3rem)">{d.title}</h1>
-          <p class="article-meta"><span>By KLYX</span><span>Updated <time datetime={d.updated}>{new Date(d.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></span><span>{Math.max(3, Math.round(words / 220))} min read</span></p>
+          <p class="article-meta"><span>By <a href="/about/" rel="author">KLYX team</a></span><span>Updated <time datetime={d.updated}>{new Date(d.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></span><span>{Math.max(3, Math.round(words / 220))} min read</span></p>
         </header>
         <div class="tldr reveal"><p class="answer"><strong>{d.question}</strong> {d.answer}</p></div>
         {toc.length > 2 && (

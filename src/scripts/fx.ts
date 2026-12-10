@@ -1,12 +1,20 @@
 // Site-wide interaction + animation layer. Zero dependencies.
 const root = document.documentElement;
 root.classList.add('js');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const finePointer = matchMedia('(pointer: fine)').matches;
+// If anything goes wrong, never leave content hidden behind a reveal animation.
+const revealAll = () => document.querySelectorAll('.reveal, .split-words').forEach((el) => el.classList.add('in'));
+// Each feature runs in isolation: one failure is logged and does not stop the others.
+const safe = (name: string, fn: () => void) => { try { fn(); } catch (e) { console.error(`[fx] ${name}`, e); if (name === 'reveal' || name === 'split') revealAll(); } };
+addEventListener('error', () => revealAll());
+const hasIO = 'IntersectionObserver' in window;
+const mq = (q: string) => { try { return matchMedia(q).matches; } catch { return false; } };
+const reduce = mq('(prefers-reduced-motion: reduce)');
+const finePointer = mq('(pointer: fine)');
 const conn = (navigator as any).connection;
 const lowPower = !!(conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) || (navigator.hardwareConcurrency || 8) <= 2;
 
 /* ---------- Header state + mobile nav ---------- */
+safe('nav', () => {
 const header = document.querySelector<HTMLElement>('[data-header]');
 const onScroll = () => header?.classList.toggle('scrolled', scrollY > 8);
 onScroll();
@@ -25,9 +33,10 @@ nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
   if (toggle?.getAttribute('aria-expanded') === 'true') toggle.click();
 }));
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') toggle.click(); });
+});
 
 /* ---------- Split headline words ---------- */
-document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+safe('split', () => document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
   let i = 0;
   const walk = (node: Node) => {
     node.childNodes.forEach((child) => {
@@ -49,7 +58,7 @@ document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
   walk(el);
   el.classList.add('split-words');
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in')));
-});
+}));
 
 /* ---------- Count-up numbers ---------- */
 function countUp(el: HTMLElement) {
@@ -71,6 +80,8 @@ function countUp(el: HTMLElement) {
 }
 
 /* ---------- Reveal on scroll ---------- */
+safe('reveal', () => {
+if (!hasIO) { revealAll(); return; }
 const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
     if (!en.isIntersecting) return;
@@ -79,12 +90,33 @@ const io = new IntersectionObserver((entries) => {
     el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
     if (el.matches('[data-count]')) countUp(el);
     io.unobserve(el);
+    pending.delete(el);
   });
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-document.querySelectorAll('.reveal, [data-count], .bars').forEach((el) => io.observe(el));
+const pending = new Set<Element>(document.querySelectorAll('.reveal, [data-count], .bars'));
+pending.forEach((el) => io.observe(el));
+// Fast scrolls/flings or anchor jumps can skip past an element without the observer firing.
+// Anything already above the bottom of the viewport is revealed on the next frame.
+let queued = false;
+const sweep = () => {
+  queued = false;
+  pending.forEach((el) => {
+    if (el.getBoundingClientRect().top < innerHeight) {
+      pending.delete(el); io.unobserve(el);
+      el.classList.add('in');
+      (el as HTMLElement).querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+      if (el.matches('[data-count]')) countUp(el as HTMLElement);
+    }
+  });
+  if (!pending.size) removeEventListener('scroll', onSweep);
+};
+const onSweep = () => { if (!queued) { queued = true; requestAnimationFrame(sweep); } };
+addEventListener('scroll', onSweep, { passive: true });
+addEventListener('hashchange', onSweep);
+});
 
 /* ---------- Spotlight cards + tilt + magnetic ---------- */
-if (finePointer && !reduce) {
+if (finePointer && !reduce) safe('pointer', () => {
   addEventListener('pointermove', (e) => {
     const t = (e.target as HTMLElement)?.closest?.('.glow') as HTMLElement | null;
     if (!t) return;
@@ -112,14 +144,17 @@ if (finePointer && !reduce) {
     });
     el.addEventListener('pointerleave', () => { el.style.setProperty('--bx', '0px'); el.style.setProperty('--by', '0px'); });
   });
-}
+});
 
 /* ---------- YouTube facade ---------- */
-document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
-  const load = () => {
+safe('youtube', () => document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
+  const id = box.dataset.yt || '';
+  if (!/^[w-]{11}$/.test(id)) return; // invalid id: leave the plain thumbnail/link in place
+  const load = (ev?: Event) => {
     if (box.querySelector('iframe')) return;
+    ev?.preventDefault();
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&modestbranding=1`;
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
     f.title = box.querySelector('img')?.alt || 'Video';
     f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
     f.allowFullscreen = true;
@@ -127,14 +162,15 @@ document.querySelectorAll<HTMLElement>('[data-yt]').forEach((box) => {
     box.querySelector('.yt-play')?.remove();
   };
   box.addEventListener('click', load);
-});
+}));
 
 /* ---------- Formula demo: typing + live "rate tick" ---------- */
-document.querySelectorAll<HTMLElement>('[data-fdemo]').forEach((demo) => {
-  const code = demo.querySelector<HTMLElement>('code[data-type]')!;
-  const rateEl = demo.querySelector<HTMLElement>('[data-rate]')!;
-  const priceEl = demo.querySelector<HTMLElement>('[data-price]')!;
-  const syncEl = demo.querySelector<HTMLElement>('[data-sync]')!;
+safe('formula-demo', () => document.querySelectorAll<HTMLElement>('[data-fdemo]').forEach((demo) => {
+  const code = demo.querySelector<HTMLElement>('code[data-type]');
+  const rateEl = demo.querySelector<HTMLElement>('[data-rate]');
+  const priceEl = demo.querySelector<HTMLElement>('[data-price]');
+  const syncEl = demo.querySelector<HTMLElement>('[data-sync]');
+  if (!code || !rateEl || !priceEl || !syncEl) return;
   const full = code.dataset.type || '';
   const W = 12.4, P = 0.916, M = 12;
   let rate = 7850;
@@ -161,7 +197,7 @@ document.querySelectorAll<HTMLElement>('[data-fdemo]').forEach((demo) => {
     setTimeout(() => syncEl.classList.add('on'), 1000);
   };
 
-  if (reduce) { syncEl.classList.add('on'); return; }
+  if (reduce || !hasIO) { syncEl.classList.add('on'); return; }
   const start = () => {
     code.textContent = '';
     code.classList.add('typing');
@@ -169,18 +205,18 @@ document.querySelectorAll<HTMLElement>('[data-fdemo]').forEach((demo) => {
     const type = () => {
       code.textContent = full.slice(0, ++i);
       if (i < full.length) setTimeout(type, 22 + Math.random() * 30);
-      else { code.classList.remove('typing'); animatePrice(price()); setTimeout(() => syncEl.classList.add('on'), 900); setInterval(tickRate, 3200); }
+      else { code.classList.remove('typing'); animatePrice(price()); setTimeout(() => syncEl.classList.add('on'), 900); setInterval(() => { if (!document.hidden) tickRate(); }, 3200); }
     };
     priceEl.textContent = fmt(0); shown = 0;
     type();
   };
   const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { o.disconnect(); start(); } }, { threshold: 0.4 });
   o.observe(demo);
-});
+}));
 
 /* ---------- Scrollytelling steps ---------- */
 const story = document.querySelector<HTMLElement>('[data-story]');
-if (story) {
+if (story && hasIO) safe('story', () => {
   const screens = story.querySelectorAll<HTMLElement>('.story-media .screen');
   const steps = story.querySelectorAll<HTMLElement>('.story-steps .step');
   screens[0]?.classList.add('on'); steps[0]?.classList.add('on');
@@ -193,19 +229,19 @@ if (story) {
     });
   }, { rootMargin: '-45% 0px -45% 0px' });
   steps.forEach((s) => so.observe(s));
-}
+});
 
 /* ---------- Hero particle field: drifting gold dust ---------- */
 const canvas = document.getElementById('hero-fx') as HTMLCanvasElement | null;
-if (canvas && !reduce && !lowPower) {
-  const ctx = canvas.getContext('2d')!;
+const ctx = canvas && !reduce && !lowPower ? canvas.getContext('2d') : null;
+if (canvas && ctx && hasIO) safe('particles', () => {
   let w = 0, h = 0, dpr = Math.min(devicePixelRatio || 1, 2);
   let mx = -9999, my = -9999, running = true;
   type P = { x: number; y: number; vx: number; vy: number; r: number; a: number; hue: number };
   let ps: P[] = [];
   const resize = () => {
     const r = canvas.getBoundingClientRect();
-    w = r.width; h = r.height;
+    w = Math.max(1, r.width); h = Math.max(1, r.height);
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const n = Math.round(Math.min(110, (w * h) / 11000));
@@ -251,4 +287,4 @@ if (canvas && !reduce && !lowPower) {
     requestAnimationFrame(draw);
   }
   requestAnimationFrame(draw);
-}
+});
