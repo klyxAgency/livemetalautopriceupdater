@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { FAQ } from '../../data/site';
+import { faqSchema } from '../../lib/schema';
+const all = FAQ.flatMap((g) => g.items);
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<Base title="FAQ: Automatic Jewellery Pricing on Shopify | Live Metal" description="Answers about Live Metal: automatic gold price updates, 14K/18K/22K variants, making charges, price breakup, rate sources, sync frequency and plans." crumbs={[{ name: 'FAQ', href: '/faq/' }]} schema={[faqSchema(all)]} markdownAlt="/faq.md">
+  <section class="page-hero wrap wrap-narrow">
+    <p class="eyebrow">FAQ</p>
+    <h1 data-split>Frequently asked <span class="gold">questions</span></h1>
+    <p class="lead">Everything jewellers ask about automating Shopify prices with live metal rates.</p>
+    <ul class="anchor-list">{FAQ.map((g) => <li><a href={`#${slug(g.group)}`}>{g.group}</a></li>)}</ul>
+  </section>
+  {FAQ.map((g) => (
+    <section class="wrap wrap-narrow section-sm" id={slug(g.group)}>
+      <Faq items={g.items} title={g.group} id={`faq-${slug(g.group)}`} />
+    </section>
+  ))}
+  <Cta />
+</Base>

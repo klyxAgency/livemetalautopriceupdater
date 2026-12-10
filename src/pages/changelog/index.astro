@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { CHANGELOG } from '../../data/site';
+---
+<Base title="Changelog | Live Metal Auto Price Updater" description="Version history for Live Metal Auto Price Updater: new features, improvements and fixes to the Shopify jewellery pricing app." crumbs={[{ name: 'Changelog', href: '/changelog/' }]}>
+  <section class="page-hero wrap wrap-narrow">
+    <p class="eyebrow">Changelog</p>
+    <h1 data-split>What's <span class="gold">new</span></h1>
+    <p class="lead">Version history for Live Metal Auto Price Updater.</p>
+  </section>
+  <section class="wrap wrap-narrow section-sm">
+    <div class="steps">
+      {CHANGELOG.map((c) => (
+        <article class="card glow reveal">
+          <h2 style="font-size:1.3rem;margin-bottom:.2em">v{c.v}</h2>
+          <p class="muted" style="margin-bottom:.8em">{c.date}</p>
+          <ul>{c.items.map((i) => <li>{i}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+  <Cta />
+</Base>

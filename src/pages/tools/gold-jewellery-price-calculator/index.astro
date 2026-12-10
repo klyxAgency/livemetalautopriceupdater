@@ -1,0 +1,83 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Faq from '../../../components/Faq.astro';
+import Cta from '../../../components/Cta.astro';
+import { faqSchema } from '../../../lib/schema';
+const faq = [
+  { q: 'How do I calculate the price of gold jewellery?', a: 'Multiply weight (g) × purity × 24K rate per gram to get the metal value, add making charges (percentage, per gram or flat), add diamond or stone value, then add tax. For 22K use purity 0.916; for 18K, 0.75.' },
+  { q: 'What making charge should I use?', a: 'Making charges commonly range from 8% to 25% of the metal value depending on design complexity, or a fixed amount per gram. Use your own rate card.' },
+  { q: 'Can I automate this calculation on Shopify?', a: 'Yes. Live Metal Auto Price Updater runs this formula for every Shopify variant with live gold rates refreshed every minute, and syncs the prices automatically.' },
+];
+const schema = [faqSchema(faq), { '@type': 'WebApplication', name: 'Gold Jewellery Price Calculator', applicationCategory: 'FinanceApplication', operatingSystem: 'Any (web browser)', url: new URL('/tools/gold-jewellery-price-calculator/', Astro.site).href, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isAccessibleForFree: true }];
+---
+<Base title="Gold Jewellery Price Calculator: Weight, Karat, Making" description="Free gold jewellery price calculator: enter weight, karat, gold rate, making charges, diamonds and tax to get the full price breakup instantly." ogImage="/og/calculator.png" crumbs={[{ name: 'Gold jewellery price calculator', href: '/tools/gold-jewellery-price-calculator/' }]} schema={schema}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">Free tool</p>
+    <h1 data-split>Gold jewellery <span class="gold">price calculator</span></h1>
+    <p class="lead answer">Enter the weight, karat, today's 24K rate, making charge, diamonds and tax. The calculator shows the full price breakup using the same formula jewellers use: weight × purity × rate + making + stones + tax.</p>
+  </section>
+  <section class="wrap section-sm">
+    <form class="calc" id="calc" onsubmit="return false" aria-label="Jewellery price calculator">
+      <div class="card glow">
+        <div class="field-row">
+          <div class="field"><label for="w">Metal weight (g)</label><input id="w" type="number" inputmode="decimal" min="0" step="0.01" value="10" /></div>
+          <div class="field"><label for="p">Karat / purity</label>
+            <select id="p"><option value="0.999">24K (99.9%)</option><option value="0.916" selected>22K (91.6%)</option><option value="0.75">18K (75%)</option><option value="0.583">14K (58.3%)</option><option value="0.417">10K (41.7%)</option><option value="0.375">9K (37.5%)</option><option value="0.925">Silver 925</option><option value="0.95">Platinum 950</option></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="r">Pure metal rate per gram</label><input id="r" type="number" inputmode="decimal" min="0" step="0.01" value="7850" /></div>
+          <div class="field"><label for="cur">Currency</label><select id="cur"><option value="INR">₹ INR</option><option value="AED">AED</option><option value="USD">$ USD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option></select></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="mt">Making charge type</label><select id="mt"><option value="pct">% of metal value</option><option value="pg">Per gram</option><option value="flat">Flat amount</option></select></div>
+          <div class="field"><label for="m">Making charge</label><input id="m" type="number" inputmode="decimal" min="0" step="0.01" value="12" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="dc">Diamond carats</label><input id="dc" type="number" inputmode="decimal" min="0" step="0.01" value="0" /></div>
+          <div class="field"><label for="dr">Rate per carat</label><input id="dr" type="number" inputmode="decimal" min="0" step="1" value="55000" /></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="s">Other stones / fees</label><input id="s" type="number" inputmode="decimal" min="0" step="1" value="0" /></div>
+          <div class="field"><label for="t">Tax (%)</label><input id="t" type="number" inputmode="decimal" min="0" step="0.1" value="3" /></div>
+        </div>
+      </div>
+      <div class="card glow calc-out" aria-live="polite">
+        <h2 style="font-size:1.2rem">Price breakup</h2>
+        <dl>
+          <div><dt>Metal value</dt><dd id="o-metal">–</dd></div>
+          <div><dt>Making charges</dt><dd id="o-make">–</dd></div>
+          <div><dt>Diamonds</dt><dd id="o-dia">–</dd></div>
+          <div><dt>Other stones / fees</dt><dd id="o-st">–</dd></div>
+          <div><dt>Subtotal</dt><dd id="o-sub">–</dd></div>
+          <div><dt>Tax</dt><dd id="o-tax">–</dd></div>
+        </dl>
+        <div class="calc-total"><span>Final price</span><strong id="o-total">–</strong></div>
+        <p class="micro">Formula: <code id="o-formula"></code></p>
+        <a class="btn btn-gold btn-block" href="https://apps.shopify.com/live-metal-auto-price-updater" rel="noopener" target="_blank">Automate this for every Shopify variant</a>
+      </div>
+    </form>
+  </section>
+  <section class="wrap wrap-narrow section-sm"><Faq items={faq} title="Calculator FAQ" /></section>
+  <Cta />
+</Base>
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const n = (id: string) => Math.max(0, parseFloat($(id).value) || 0);
+  function calc() {
+    const cur = $('cur').value;
+    const f = new Intl.NumberFormat(cur === 'INR' ? 'en-IN' : 'en-US', { style: 'currency', currency: cur, maximumFractionDigits: 0 });
+    const w = n('w'), p = parseFloat($('p').value), r = n('r');
+    const metal = w * p * r;
+    const mt = $('mt').value, m = n('m');
+    const make = mt === 'pct' ? metal * m / 100 : mt === 'pg' ? w * m : m;
+    const dia = n('dc') * n('dr');
+    const st = n('s');
+    const sub = metal + make + dia + st;
+    const tax = sub * n('t') / 100;
+    const set = (id: string, v: number) => { $(id).textContent = f.format(v); };
+    set('o-metal', metal); set('o-make', make); set('o-dia', dia); set('o-st', st); set('o-sub', sub); set('o-tax', tax); set('o-total', sub + tax);
+    $('o-formula').textContent = `${w} g × ${p} × ${r} + making + ${n('dc')} ct × ${n('dr')} + ${st} + ${n('t')}% tax`;
+  }
+  document.getElementById('calc')?.addEventListener('input', calc);
+  calc();
+</script>

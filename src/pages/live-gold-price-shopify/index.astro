@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Screen from '../../components/Screen.astro';
+import FormulaDemo from '../../components/FormulaDemo.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { APP, SYNC, METALS } from '../../data/site';
+import { faqSchema } from '../../lib/schema';
+const faq = [
+  { q: 'How do I get a live gold price on Shopify?', a: 'Shopify has no built-in metal prices, so you need an app. Live Metal Auto Price Updater fetches live gold, silver, platinum and palladium rates every minute and uses them to recalculate and update your product prices automatically.' },
+  { q: 'How often does the live gold price update?', a: SYNC.sentence },
+  { q: 'Is the gold price in my store currency?', a: "Yes. Rates are converted to your Shopify store's base currency using daily Frankfurter API exchange rates, so INR, AED, USD, GBP and other currencies all work." },
+  { q: 'Can I use my own gold rate instead of the live feed?', a: 'Yes. Switch any metal to MANUAL mode and enter your own rate, for example your shop counter rate. Switch back to AUTO at any time.' },
+];
+---
+<Base title="Live Gold Price for Shopify: Auto-Update Prices | Live Metal" description="Bring the live gold price into Shopify. Rates refresh every minute from IBJA, MintJewels and eBullion, and jewellery prices update automatically. From $9.99/mo." crumbs={[{ name: 'Live gold price for Shopify', href: '/live-gold-price-shopify/' }]} schema={[faqSchema(faq)]}>
+  <section class="hero">
+    <canvas id="hero-fx" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Live gold price · Shopify</p>
+        <h1 data-split>The <span class="gold">live gold price</span>, wired into your Shopify prices</h1>
+        <p class="lead answer">Live Metal brings live gold, silver, platinum and palladium rates into Shopify. Rates refresh every minute, and every product priced by weight and purity is recalculated and synced automatically, every 10 minutes to once a day.</p>
+        <div class="btn-row"><a class="btn btn-gold btn-lg magnetic" href={APP.installUrl} rel="noopener" target="_blank">Install free</a><a class="btn btn-ghost btn-lg" href="/how-it-works/">How it works</a></div>
+      </div>
+      <div class="reveal"><FormulaDemo /></div>
+    </div>
+  </section>
+  <section class="section-sm wrap">
+    <div class="grid grid-3">
+      <article class="feat card glow reveal"><div class="f-ic"><Icon name="pulse" /></div><h2 style="font-size:1.2rem">Rates every 60 seconds</h2><p>From IBJA (India), MintJewels (UAE), eBullion and other global bullion providers.</p></article>
+      <article class="feat card glow reveal" style="--d:80ms"><div class="f-ic"><Icon name="sync" /></div><h2 style="font-size:1.2rem">Prices sync automatically</h2><p>Every 10 minutes to 24 hours on all plans; every 2 or 5 minutes on Elite.</p></article>
+      <article class="feat card glow reveal" style="--d:160ms"><div class="f-ic"><Icon name="shield" /></div><h2 style="font-size:1.2rem">Protected from crashes</h2><p>Stop-loss floors per metal, a max price-drop cap and 7-day smoothing.</p></article>
+    </div>
+  </section>
+  <section class="section-sm">
+    <div class="wrap split">
+      <div class="reveal">
+        <h2>Live rate → formula → Shopify price</h2>
+        <p>A live gold price on its own doesn't change your store. Live Metal connects the rate to your products: each variant has a weight and karat, your formula turns the live rate into a price, and the GraphQL bulk API pushes thousands of new prices in seconds.</p>
+        <h3>Metals with live rates</h3>
+        <div class="metals" style="justify-content:flex-start">{METALS.filter((m) => m.group !== 'diamond').map((m) => <span class="metal" data-g={m.group}>{m.name}</span>)}</div>
+      </div>
+      <div class="reveal" style="--d:150ms"><Screen name="dashboard" alt="Live Metal dashboard showing live gold, silver and platinum rates per gram" /></div>
+    </div>
+  </section>
+  <section class="wrap wrap-narrow section-sm"><Faq items={faq} title="Live gold price on Shopify: FAQ" /></section>
+  <Cta title="Put the live gold price to work in your store" />
+</Base>

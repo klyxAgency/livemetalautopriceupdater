@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Privacy Policy | Live Metal Auto Price Updater" description="How KLYX collects, uses and protects data for the Live Metal Auto Price Updater Shopify app, including GDPR rights and data retention." crumbs={[{ name: 'Privacy Policy', href: '/privacy/' }]} modified="2026-03-01">
+  <article class="wrap section-sm prose">
+    <h1>Privacy Policy</h1>
+    <p class="muted">Live Metal Auto Price Updater by KLYX · Last updated: March 2026</p>
+    <p>This Privacy Policy explains how KLYX ("we", "us", "our") collects, uses, and protects information when you install and use the Live Metal Auto Price Updater Shopify application ("the App"). By installing the App, you agree to this policy.</p>
+    <h2>1. Information we collect</h2>
+    <ul>
+      <li><strong>Store domain and owner email</strong>, to identify and authenticate your Shopify store.</li>
+      <li><strong>Product data</strong>: titles, variants, prices, and metafields required to calculate and update prices.</li>
+      <li><strong>Access tokens</strong>, encrypted using AES-256-CBC and never exposed or transmitted in plain text.</li>
+      <li><strong>Pricing settings</strong>: metal prices per gram, making charge percentages, and formula configurations you enter.</li>
+      <li><strong>Usage data</strong>: sync history, audit logs, and price records stored for your review.</li>
+    </ul>
+    <h2>2. How we use your information</h2>
+    <ul>
+      <li>Calculate and update product prices based on your configured formulas.</li>
+      <li>Provide bulk price update services via Shopify's GraphQL API.</li>
+      <li>Store pricing history and sync records for your audit trail.</li>
+      <li>Send email notifications for price sync events (if enabled).</li>
+      <li>Provide customer support and troubleshoot issues.</li>
+    </ul>
+    <p>We do not sell, rent, or share your data with third parties for marketing purposes.</p>
+    <h2>3. Data storage and security</h2>
+    <ul>
+      <li><strong>Encryption:</strong> Access tokens are encrypted using AES-256-CBC at rest.</li>
+      <li><strong>Database:</strong> Neon PostgreSQL with SSL/TLS enforced for all connections.</li>
+      <li><strong>Transmission:</strong> All data is transmitted over HTTPS only. There are no unencrypted connections.</li>
+      <li><strong>Hosting:</strong> Application hosted on Vercel (iad1 region, USA East).</li>
+    </ul>
+    <h2>4. Data retention</h2>
+    <p>Your data is retained for as long as the App remains installed on your store.</p>
+    <ul>
+      <li><strong>Upon uninstall:</strong> All shop-level data (settings, formulas, sync history) is deleted within 48 hours.</li>
+      <li><strong>Customer data</strong> (if any is processed via Shopify webhooks) is deleted within 30 days of an uninstall or deletion request.</li>
+    </ul>
+    <h2>5. Third-party services</h2>
+    <ul>
+      <li><strong>Vercel</strong> for application hosting: <a href="https://vercel.com/legal/privacy-policy" rel="noopener nofollow">vercel.com/privacy</a></li>
+      <li><strong>Neon</strong> for PostgreSQL database hosting: <a href="https://neon.tech/privacy-policy" rel="noopener nofollow">neon.tech/privacy</a></li>
+      <li><strong>Upstash</strong> for the Redis caching layer: <a href="https://upstash.com/trust/privacy.pdf" rel="noopener nofollow">upstash.com/privacy</a></li>
+      <li><strong>Resend</strong> for transactional email delivery: <a href="https://resend.com/legal/privacy-policy" rel="noopener nofollow">resend.com/privacy</a></li>
+    </ul>
+    <h2>6. GDPR compliance</h2>
+    <p>You have the following rights over your data:</p>
+    <ul>
+      <li>Right to access: request a copy of your data.</li>
+      <li>Right to rectification: correct inaccurate data.</li>
+      <li>Right to erasure: request deletion of your data.</li>
+      <li>Right to portability: receive your data in a structured format.</li>
+      <li>Right to object: object to certain types of processing.</li>
+    </ul>
+    <p>The App implements all mandatory Shopify GDPR webhooks: <code>customers/data_request</code>, <code>customers/redact</code> and <code>shop/redact</code>. To exercise any of your GDPR rights, contact us at <a href="mailto:contact@klyx.agency">contact@klyx.agency</a>.</p>
+    <h2>7. Contact us</h2>
+    <ul><li>Email: <a href="mailto:contact@klyx.agency">contact@klyx.agency</a></li><li>Developer: KLYX, <a href="https://klyx.agency/" rel="noopener">klyx.agency</a></li></ul>
+  </article>
+</Base>

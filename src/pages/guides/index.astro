@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import Icon from '../../components/Icon.astro';
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const schema = [{
+  '@type': 'ItemList',
+  itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/guides/${g.id}/`, Astro.site).href, name: g.data.title })),
+}];
+---
+<Base title="Shopify Jewellery Pricing Guides | Live Metal" description="Guides to automating Shopify jewellery prices with live gold rates: karat variants, making charges, diamonds, price breakups and calculating jewellery prices." ogImage="/og/guides.png" crumbs={[{ name: 'Guides', href: '/guides/' }]} schema={schema} pageType="CollectionPage">
+  <section class="page-hero wrap">
+    <p class="eyebrow">Guides</p>
+    <h1 data-split>Shopify jewellery pricing, <span class="gold">explained</span></h1>
+    <p class="lead">Practical answers to the questions jewellers ask most about pricing gold, silver and diamond jewellery on Shopify.</p>
+  </section>
+  <section class="wrap section-sm">
+    <div class="grid grid-2">
+      {guides.map((g, i) => (
+        <a class="feat card glow reveal" href={`/guides/${g.id}/`} style={`--d:${(i % 2) * 80}ms;text-decoration:none;color:inherit`}>
+          <div class="f-ic"><Icon name="book" /></div>
+          <h2 style="font-size:1.2rem">{g.data.title}</h2>
+          <p>{g.data.description}</p>
+          <span class="feat-link">Read guide <Icon name="arrow" size={16} /></span>
+        </a>
+      ))}
+    </div>
+    <p class="muted" style="margin-top:28px">More articles on the <a href="https://klyx.agency/blog/" rel="noopener">KLYX blog</a>, including <a href="https://klyx.agency/blog/how-often-update-jewelry-prices-shopify.html" rel="noopener">how often to update jewellery prices</a> and <a href="https://klyx.agency/blog/how-to-price-diamond-jewelry-shopify.html" rel="noopener">how to price diamond jewellery</a>.</p>
+  </section>
+  <Cta />
+</Base>

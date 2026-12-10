@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Terms of Service | Live Metal Auto Price Updater" description="Terms of Service for the Live Metal Auto Price Updater Shopify app by KLYX: service description, billing, liability, availability and termination." crumbs={[{ name: 'Terms of Service', href: '/terms/' }]} modified="2026-03-01">
+  <article class="wrap section-sm prose">
+    <h1>Terms of Service</h1>
+    <p class="muted">Live Metal Auto Price Updater by KLYX · Last updated: March 2026</p>
+    <p>These Terms of Service ("Terms") govern your use of the Live Metal Auto Price Updater Shopify application ("App" or "Service") provided by KLYX ("we", "us", "our"). By installing the App, you agree to be bound by these Terms.</p>
+    <h2>1. Acceptance of terms</h2>
+    <p>By installing or using the App, you acknowledge that you have read, understood, and agree to these Terms. If you do not agree, do not install or use the App. These Terms constitute a legally binding agreement between you and KLYX.</p>
+    <h2>2. Description of service</h2>
+    <ul>
+      <li><strong>Automated pricing:</strong> calculates product variant prices based on real-time or manually entered metal and diamond costs.</li>
+      <li><strong>Bulk price updates:</strong> pushes calculated prices to your Shopify store via GraphQL bulk mutations.</li>
+      <li><strong>Volatility smoothing:</strong> applies a 7-day moving average to prevent sudden large price changes.</li>
+      <li><strong>Price history:</strong> maintains an audit log of all price changes pushed to your store.</li>
+    </ul>
+    <h2>3. User responsibilities</h2>
+    <ul>
+      <li><strong>Accurate metafield data:</strong> Ensuring that product variant metafields (custom.diamond_ct, custom.metal_weight, custom.purity, custom.metal_type) contain correct and up-to-date values.</li>
+      <li><strong>Reviewing prices before sync:</strong> Reviewing the price preview before confirming a bulk sync, especially when not using Auto-Approve mode.</li>
+      <li><strong>Compliance with Shopify ToS:</strong> Using the App in a manner consistent with Shopify's Partner Program Agreement and Merchant Terms of Service.</li>
+      <li><strong>Account security:</strong> Maintaining the security of your Shopify store credentials.</li>
+    </ul>
+    <h2>4. Pricing and payment</h2>
+    <ul>
+      <li>All billing is handled through Shopify's billing system. We do not directly collect or store payment information.</li>
+      <li>Plans are month-to-month. You can cancel at any time from your Shopify admin billing page.</li>
+      <li>Pro-rated upgrades: Upgrading from Standard to Premium takes effect immediately and is pro-rated based on the remaining days in your billing cycle.</li>
+      <li>A 7-day free trial is included for all new installations. No credit card is required to start the trial.</li>
+    </ul>
+    <h2>5. Limitation of liability</h2>
+    <p>THE APP IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED.</p>
+    <ul>
+      <li>KLYX is not liable for incorrect prices that result from inaccurate or missing metafield data on your product variants.</li>
+      <li>KLYX is not liable for any loss of revenue, profit, or business arising from price calculation errors, service outages, or incorrect metal price data from third-party APIs.</li>
+      <li>You are solely responsible for reviewing and approving price changes before they are pushed to your live store.</li>
+      <li>Our total liability to you in any circumstance is limited to the amount you paid for the App in the preceding 30 days.</li>
+    </ul>
+    <h2>6. Data and privacy</h2>
+    <p>Your use of the App is also governed by our <a href="/privacy/">Privacy Policy</a>, which is incorporated into these Terms by reference. By using the App, you consent to the data practices described therein.</p>
+    <h2>7. Service availability</h2>
+    <p>We target 99.9% uptime for the App but do not provide a guaranteed Service Level Agreement (SLA). Maintenance windows and third-party outages (Shopify, Vercel, Neon, etc.) may occasionally affect availability. We are not liable for losses resulting from downtime or service interruptions.</p>
+    <h2>8. Termination</h2>
+    <ul>
+      <li><strong>By you:</strong> Uninstall the App at any time from Shopify Admin → Apps. All your data will be deleted within 48 hours per our Privacy Policy.</li>
+      <li><strong>By us:</strong> We may suspend or terminate your access to the App if you violate these Terms, engage in abusive use, or cause harm to other users or our systems.</li>
+    </ul>
+    <h2>9. Modifications to terms</h2>
+    <p>We may update these Terms from time to time. We will notify you of material changes via email or via an in-app notification. Your continued use of the App after notification constitutes your acceptance of the updated Terms.</p>
+    <h2>10. Contact</h2>
+    <ul><li>Email: <a href="mailto:contact@klyx.agency">contact@klyx.agency</a></li><li>Developer: KLYX, <a href="https://klyx.agency/" rel="noopener">klyx.agency</a></li></ul>
+  </article>
+</Base>

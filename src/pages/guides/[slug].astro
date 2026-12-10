@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import Icon from '../../components/Icon.astro';
+import { APP } from '../../data/site';
+import { faqSchema, howToSchema, abs } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((g) => ({ params: { slug: g.id }, props: { g } }));
+}
+const { g } = Astro.props;
+const d = g.data;
+const { Content, headings } = await render(g);
+const toc = headings.filter((h) => h.depth === 2);
+const url = abs(Astro.site, `/guides/${g.id}/`);
+const all = (await getCollection('guides')).filter((x) => x.id !== g.id).sort((a, b) => a.data.order - b.data.order);
+const words = (g.body || '').split(/\s+/).length;
+
+const schema: Record<string, unknown>[] = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: d.title,
+    description: d.description,
+    image: abs(Astro.site, '/og/guides.png'),
+    datePublished: d.published,
+    dateModified: d.updated,
+    wordCount: words,
+    keywords: d.keywords.join(', '),
+    inLanguage: 'en',
+    author: { '@type': 'Organization', name: 'KLYX', url: 'https://klyx.agency/' },
+    publisher: { '@id': `${abs(Astro.site, '/')}#org` },
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    about: { '@id': `${abs(Astro.site, '/')}#app` },
+  },
+  faqSchema([{ q: d.question, a: d.answer }, ...d.faq]),
+];
+if (d.howto) schema.push(howToSchema(d.title, d.description, d.howto));
+---
+<Base title={`${d.seoTitle ?? d.title}`} description={d.description} type="article" ogImage="/og/guides.png" published={d.published} modified={d.updated}
+  crumbs={[{ name: 'Guides', href: '/guides/' }, { name: d.title, href: `/guides/${g.id}/` }]} schema={schema} markdownAlt={`/guides/${g.id}.md`}>
+  <article class="wrap section-sm">
+    <div class="guide-layout">
+      <div>
+        <header class="reveal">
+          <p class="eyebrow">Guide</p>
+          <h1 style="font-size:clamp(1.9rem,5vw,3rem)">{d.title}</h1>
+          <p class="article-meta"><span>By KLYX</span><span>Updated <time datetime={d.updated}>{new Date(d.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></span><span>{Math.max(3, Math.round(words / 220))} min read</span></p>
+        </header>
+        <div class="tldr reveal"><p class="answer"><strong>{d.question}</strong> {d.answer}</p></div>
+        {toc.length > 2 && (
+          <nav class="toc" aria-label="On this page"><p>On this page</p><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></nav>
+        )}
+        <div class="prose"><Content /></div>
+        {d.faq.length > 0 && <section style="margin-top:48px"><Faq items={d.faq} title="Frequently asked questions" id="guide-faq" /></section>}
+      </div>
+      <aside class="guide-aside">
+        <div class="aside-card glow">
+          <h2>Automate this on Shopify</h2>
+          <p class="muted" style="font-size:.95rem">Live Metal reprices every variant from live gold rates. From $9.99/month, {APP.trialDays}-day free trial.</p>
+          <a class="btn btn-gold btn-block" href={APP.installUrl} rel="noopener" target="_blank">Install free</a>
+          <p class="micro" style="margin-bottom:0">Related guides</p>
+          <ul style="padding-left:1em;font-size:.92rem">{all.slice(0, 4).map((x) => <li><a href={`/guides/${x.id}/`}>{x.data.title}</a></li>)}</ul>
+          <a class="feat-link" href="/tools/gold-jewellery-price-calculator/"><Icon name="calc" size={16} /> Price calculator</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+  <Cta />
+</Base>

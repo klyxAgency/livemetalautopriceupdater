@@ -1,0 +1,219 @@
+---
+import Base from '../layouts/Base.astro';
+import FormulaDemo from '../components/FormulaDemo.astro';
+import Icon from '../components/Icon.astro';
+import Screen from '../components/Screen.astro';
+import YouTube from '../components/YouTube.astro';
+import Pricing from '../components/Pricing.astro';
+import CompareCards from '../components/CompareCards.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { APP, FEATURES, STEPS, METALS, COMPETITORS, HOME_FAQ, LM_YEARLY, yearly } from '../data/site';
+import { faqSchema, videoSchema, howToSchema } from '../lib/schema';
+
+const title = 'Auto Update Gold Price on Shopify | Live Metal Price Updater';
+const description = 'Shopify app that auto-updates jewellery prices from live gold, silver and platinum rates. Price by weight, karat and making charges. From $9.99/mo.';
+const schema = [
+  faqSchema(HOME_FAQ),
+  videoSchema(Astro.site),
+  howToSchema('How to automatically update Shopify jewellery prices with live gold rates', 'Set up Live Metal Auto Price Updater so every jewellery variant is repriced from the live gold rate.', STEPS),
+];
+const ticker = ['Gold 24K', 'Gold 22K', 'Gold 18K', 'Gold 14K', 'Silver 925', 'Silver 999', 'Platinum', 'Palladium', 'Diamonds / ct', 'IBJA India', 'MintJewels UAE', 'eBullion', 'GraphQL bulk sync', 'Stop-loss floors'];
+const bars = [{ name: 'Live Metal', v: LM_YEARLY, us: true }, ...COMPETITORS.map((c) => ({ name: c.name, v: yearly(c.autoPrice), us: false }))].sort((a, b) => a.v - b.v);
+const max = Math.max(...bars.map((b) => b.v));
+---
+<Base title={title} description={description} schema={schema} markdownAlt="/index.md">
+  <!-- HERO -->
+  <section class="hero">
+    <canvas id="hero-fx" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <a class="pill" href="/pricing/"><b>New</b> 2-minute price sync on Elite →</a>
+        <h1 data-split>Auto-update Shopify jewellery prices with <span class="gold">live gold rates</span></h1>
+        <p class="lead">Live Metal recalculates every ring, chain and bangle from the live gold, silver, platinum and diamond rate, using <strong>your</strong> formula: weight × purity × rate + making charges. No spreadsheets. No manual edits. Prices stay on today's rate.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold btn-lg magnetic" href={APP.installUrl} rel="noopener" target="_blank">Install free on Shopify <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+        </div>
+        <ul class="trust">
+          <li><span class="stars" aria-hidden="true">★★★★★</span> {APP.rating} on Shopify App Store</li>
+          <li><Icon name="check" size={16} /> {APP.trialDays}-day free trial</li>
+          <li><Icon name="check" size={16} /> No credit card</li>
+          <li><Icon name="check" size={16} /> Free setup help</li>
+        </ul>
+      </div>
+      <div class="reveal" style="--d:300ms"><FormulaDemo /></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track"><span>{ticker.join(' ')}</span>{[...ticker, ...ticker].map((t) => <span>{t}</span>)}</div>
+  </div>
+
+  <!-- WHAT IS (AEO definition block) -->
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">What is Live Metal?</p>
+          <h2>The automatic gold price updater for Shopify jewellers</h2>
+          <p class="answer lead">Live Metal Auto Price Updater is a Shopify app that automatically updates jewellery prices from live metal rates. It fetches gold, silver, platinum and palladium rates every minute from IBJA, MintJewels and eBullion, recalculates each variant with your pricing formula, and pushes new prices to Shopify in bulk, every 10 minutes to once a day.</p>
+        </div>
+        <div class="stats">
+          <div class="stat glow reveal"><b class="gold">60s</b><span>Live rate refresh</span></div>
+          <div class="stat glow reveal" style="--d:80ms"><b class="gold" data-count="90" data-suffix="×">90×</b><span>Faster bulk updates vs REST</span></div>
+          <div class="stat glow reveal" style="--d:160ms"><b class="gold">$9.99</b><span>Automation from, per month</span></div>
+          <div class="stat glow reveal" style="--d:240ms"><b class="gold" data-count="9">9</b><span>Metals and diamonds supported</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <p class="eyebrow">Features</p>
+        <h2>Everything you need to price jewellery automatically</h2>
+        <p class="lead" style="margin-inline:auto">Built for Shopify jewellers whose costs move with the metal market every day.</p>
+      </div>
+      <div class="grid grid-3">
+        {FEATURES.slice(0, 6).map((f, i) => (
+          <article class="feat card glow reveal" style={`--d:${(i % 3) * 90}ms`}>
+            <div class="f-ic"><Icon name={f.icon} /></div>
+            <h3>{f.title}</h3>
+            <p>{f.short}</p>
+          </article>
+        ))}
+      </div>
+      <p class="center" style="margin-top:28px"><a class="btn btn-ghost" href="/features/">Explore all features <Icon name="arrow" size={16} /></a></p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS: scrollytelling -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">How it works</p>
+        <h2>From live gold rate to Shopify price in four steps</h2>
+        <p class="lead">Set it up once in about 15 minutes. After that, prices update themselves.</p>
+      </div>
+      <div class="story" data-story>
+        <div class="story-steps steps">
+          {STEPS.map((s, i) => (
+            <div class="step" data-idx={i}>
+              <span class="step-n">{s.n}</span>
+              <div><h3>{s.title}</h3><p>{s.text}</p></div>
+              <div class="step-img"><Screen name={s.img} alt={`${s.title}: Live Metal app screenshot`} /></div>
+            </div>
+          ))}
+        </div>
+        <div class="story-media" aria-hidden="true">
+          {STEPS.map((s, i) => <Screen name={s.img} alt="" />)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="section-sm">
+    <div class="wrap wrap-narrow">
+      <div class="sec-head center reveal">
+        <p class="eyebrow">Watch the setup</p>
+        <h2>See a full formula set up in 4 minutes</h2>
+      </div>
+      <div class="reveal"><YouTube /></div>
+    </div>
+  </section>
+
+  <!-- HOW PRICE IS CALCULATED -->
+  <section class="section" id="formula">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">The jewellery pricing formula</p>
+          <h2>How Live Metal calculates a gold jewellery price</h2>
+          <p class="answer">Jewellery price = (metal weight × live rate per gram × purity) + making charge + diamond or stone value + tax. Live Metal runs this for every variant with your own variables, so 14K, 18K and 22K versions of the same ring each get the right price.</p>
+          <ol class="steps" style="padding:0;list-style:none;margin-top:24px">
+            <li class="step"><span class="step-n">1</span><div><h3>Metal value</h3><p>Weight (g) × live 24K rate × purity. 22K = 91.6%, 18K = 75%, 14K = 58.3%, Silver 925 = 92.5%.</p></div></li>
+            <li class="step"><span class="step-n">2</span><div><h3>Making charge</h3><p>A percentage of metal value, a rate per gram or a flat amount, set per variant.</p></div></li>
+            <li class="step"><span class="step-n">3</span><div><h3>Diamonds and stones</h3><p>Carat weight × your per-carat rate, plus any fixed stone cost.</p></div></li>
+            <li class="step"><span class="step-n">4</span><div><h3>Tax and margin</h3><p>Add GST or VAT and your markup. Example: 10 g of 22K at ₹7,000/g (24K) = ₹64,120 metal value.</p></div></li>
+          </ol>
+          <p style="margin-top:20px"><a class="btn btn-ghost" href="/tools/gold-jewellery-price-calculator/"><Icon name="calc" size={18} /> Try the free price calculator</a></p>
+        </div>
+        <div class="reveal" style="--d:200ms"><Screen name="variant-editor" alt="Live Metal Variant Editor showing metal weight, gold purity and making charge per variant with the new calculated price" caption="Variant Editor: weight, karat and making charge per variant, with the new price calculated live." /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METALS -->
+  <section class="section-sm">
+    <div class="wrap">
+      <div class="sec-head center reveal"><p class="eyebrow">Supported metals</p><h2>Works with every major precious metal</h2></div>
+      <div class="metals reveal">
+        {METALS.map((m) => <span class="metal" data-g={m.group}>{m.name} <small>{m.purity}</small></span>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Who it's for</p>
+        <h2>Jewellery automation for gold, silver and diamond businesses</h2>
+      </div>
+      <div class="grid grid-4">
+        <article class="feat card glow reveal"><div class="f-ic"><Icon name="store" /></div><h3>Jewellery retailers</h3><p>Keep hundreds of rings, chains and bangles on today's gold rate without editing products.</p></article>
+        <article class="feat card glow reveal" style="--d:80ms"><div class="f-ic"><Icon name="coin" /></div><h3>Bullion sellers</h3><p>Coins and bars follow live rates, with stop-loss floors so you never sell below cost.</p></article>
+        <article class="feat card glow reveal" style="--d:160ms"><div class="f-ic"><Icon name="gem" /></div><h3>Diamond and bridal brands</h3><p>Combine metal weight, purity and diamond carats in one formula for rings and sets.</p></article>
+        <article class="feat card glow reveal" style="--d:240ms"><div class="f-ic"><Icon name="box" /></div><h3>Large catalogues</h3><p>A bulk price editor for Shopify that updates thousands of variants in one push.</p></article>
+      </div>
+      <p class="muted" style="margin-top:20px">Used by jewellers in India (IBJA rates) and the UAE (MintJewels rates). See <a href="/shopify-jewellery-gold-rates/">Shopify jewellery gold rates</a> and <a href="/live-gold-price-shopify/">live gold price for Shopify</a>.</p>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="section" id="compare">
+    <div class="wrap">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Compare</p>
+          <h2>Automatic gold pricing for a fraction of the cost</h2>
+          <p class="answer">Most Shopify gold price apps only automate updates on plans costing $29.99 to $150 a month. Live Metal includes automatic updates, custom formulas and stop-loss protection from $9.99.</p>
+          <p class="note">Cheapest plan with automatic updates, billed monthly for 12 months. Source: Shopify App Store listings, checked {APP.compareCheckedHuman}.</p>
+        </div>
+        <div class="bars card glow reveal" role="img" aria-label="Yearly cost of automatic price updates by app">
+          {bars.map((b) => (
+            <div class={`bar ${b.us ? 'us' : ''}`}>
+              <span>{b.name}</span>
+              <div class="bar-track"><div class="bar-fill" style={`--w:${Math.max(4, (b.v / max) * 100)}%`}></div></div>
+              <b>${b.v.toLocaleString('en-US')}</b>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style="margin-top:36px"><CompareCards /></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="sec-head center reveal"><p class="eyebrow">Pricing</p><h2>Simple, transparent pricing</h2><p class="lead" style="margin-inline:auto">Start free for {APP.trialDays} days. No credit card required.</p></div>
+      <Pricing />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap wrap-narrow">
+      <div class="sec-head center reveal"><p class="eyebrow">FAQ</p><h2>Questions about automating jewellery prices on Shopify</h2></div>
+      <Faq items={HOME_FAQ} />
+      <p class="center" style="margin-top:24px"><a href="/faq/">Read all FAQs →</a></p>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

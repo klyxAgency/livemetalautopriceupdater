@@ -1,0 +1,8 @@
+/* TEAM */
+Developer: KLYX
+Site: https://klyx.agency
+Location: Dehradun, India
+
+/* SITE */
+Built with: Astro (static HTML, CSS, JS)
+Hosting: Cloudflare Pages

@@ -1,0 +1,121 @@
+---
+import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { APP } from '../data/site';
+import { baseGraph, abs } from '../lib/schema';
+
+export interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  type?: 'website' | 'article';
+  crumbs?: { name: string; href: string }[];
+  schema?: Record<string, unknown>[];
+  published?: string;
+  modified?: string;
+  noindex?: boolean;
+  markdownAlt?: string;
+  pageType?: string;
+}
+
+const {
+  title, description, ogImage = '/og/default.png', type = 'website', crumbs = [], schema = [],
+  published, modified = APP.updated, noindex = false, markdownAlt, pageType = 'WebPage',
+} = Astro.props;
+
+const site = Astro.site;
+const canonical = abs(site, Astro.url.pathname);
+const og = abs(site, ogImage);
+const root = abs(site, '/');
+
+const allCrumbs = [{ name: 'Home', href: '/' }, ...crumbs];
+const graph = [
+  ...baseGraph(site),
+  {
+    '@type': pageType,
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${root}#website` },
+    about: { '@id': `${root}#app` },
+    primaryImageOfPage: og,
+    dateModified: modified,
+    ...(published ? { datePublished: published } : {}),
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.answer', '.tldr'] },
+    ...(crumbs.length ? { breadcrumb: { '@id': `${canonical}#breadcrumb` } } : {}),
+  },
+  ...(crumbs.length
+    ? [{
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: allCrumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(site, c.href) })),
+      }]
+    : []),
+  ...schema,
+];
+const jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
+    <meta name="author" content="KLYX" />
+    <meta name="theme-color" content="#0a0709" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={APP.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:locale" content="en_US" />
+    {type === 'article' && published && <meta property="article:published_time" content={published} />}
+    {type === 'article' && <meta property="article:modified_time" content={modified} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icons/favicon-96x96.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title={`${APP.name} guides`} href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
+    {markdownAlt && <link rel="alternate" type="text/markdown" href={markdownAlt} />}
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <script type="application/ld+json" set:html={jsonld} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="bg-fx" aria-hidden="true"><div class="bg-grid"></div><div class="bg-orb o1"></div><div class="bg-orb o2"></div><div class="bg-noise"></div></div>
+    <Header />
+    <main id="main">
+      {crumbs.length > 0 && <Breadcrumbs items={allCrumbs} />}
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/fx.ts';
+    </script>
+  </body>
+</html>

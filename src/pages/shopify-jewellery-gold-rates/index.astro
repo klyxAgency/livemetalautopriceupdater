@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Screen from '../../components/Screen.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { APP } from '../../data/site';
+import { faqSchema } from '../../lib/schema';
+const faq = [
+  { q: 'Which gold rate do Indian jewellers use on Shopify?', a: 'Most Indian jewellers price from the IBJA (India Bullion and Jewellers Association) benchmark rate. Live Metal fetches IBJA rates automatically, or you can enter your own counter rate in MANUAL mode.' },
+  { q: 'Does Live Metal support Dubai and UAE gold rates?', a: 'Yes. Live Metal fetches MintJewels rates for the UAE, used by Dubai jewellers, alongside IBJA, eBullion and other providers. Prices convert to your store currency, such as AED.' },
+  { q: 'Can I show 22K and 18K rates separately?', a: 'Yes. System variables include the 24K rate per gram, and the formula applies each variant\'s purity (22K = 91.6%, 18K = 75%, 14K = 58.3%), so every karat gets the correct rate.' },
+  { q: 'Can jewellery gold rates update daily automatically?', a: 'Yes. Set the sync schedule to once a day, or as often as every 10 minutes (every 2 or 5 minutes on Elite). Turn on Auto-Approve so prices change without manual review.' },
+];
+const rates = [
+  ['India', 'IBJA benchmark rate', 'INR, per gram, 24K/22K/18K'],
+  ['UAE / Dubai', 'MintJewels', 'AED, per gram'],
+  ['Global', 'eBullion and international spot providers', 'USD, GBP, EUR and more, per gram or troy oz'],
+];
+---
+<Base title="Shopify Jewellery Gold Rates: IBJA & Dubai, Auto-Applied" description="Apply daily jewellery gold rates (IBJA India, MintJewels UAE, global spot) to every Shopify product automatically. 22K, 18K and 14K priced from one live rate." crumbs={[{ name: 'Shopify jewellery gold rates', href: '/shopify-jewellery-gold-rates/' }]} schema={[faqSchema(faq)]}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">Jewellery gold rates · Shopify</p>
+    <h1 data-split>Shopify jewellery gold rates, <span class="gold">applied automatically</span></h1>
+    <p class="lead answer">Live Metal fetches daily and intraday jewellery gold rates (IBJA for India, MintJewels for the UAE and global spot rates) and applies them to every Shopify product by karat, weight and making charge. Your store always shows today's jewellery rate.</p>
+    <div class="btn-row"><a class="btn btn-gold btn-lg magnetic" href={APP.installUrl} rel="noopener" target="_blank">Install free</a><a class="btn btn-ghost btn-lg" href="/guides/how-to-calculate-gold-jewellery-price/">How rates become prices</a></div>
+  </section>
+  <section class="wrap section-sm">
+    <h2 class="reveal">Rate sources by market</h2>
+    <div class="table-wrap reveal"><table><thead><tr><th>Market</th><th>Rate source</th><th>Format</th></tr></thead><tbody>{rates.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></div>
+    <p class="note" style="margin-top:12px">Rates refresh every minute. Any metal can be switched to MANUAL to use your own counter rate.</p>
+  </section>
+  <section class="section-sm">
+    <div class="wrap split rev">
+      <div class="reveal">
+        <h2>From today's rate to every karat</h2>
+        <p>Jewellers quote a 24K rate, but sell 22K, 18K and 14K. Live Metal applies each variant's purity to the live 24K rate, then adds your making charge, wastage and stones. One rate update reprices the whole catalogue correctly.</p>
+        <p><a href="/guides/update-14k-18k-22k-gold-variant-prices-shopify/">Pricing 14K, 18K and 22K variants →</a></p>
+      </div>
+      <div class="reveal"><Screen name="variant-editor" alt="Variant Editor with karat purity and live gold rate strip" /></div>
+    </div>
+  </section>
+  <section class="wrap wrap-narrow section-sm"><Faq items={faq} title="Jewellery gold rates on Shopify: FAQ" /></section>
+  <Cta />
+</Base>

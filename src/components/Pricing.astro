@@ -1,0 +1,19 @@
+---
+import { APP, PLANS } from '../data/site';
+import Icon from './Icon.astro';
+const { headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<div class="plans">
+  {PLANS.map((p, i) => (
+    <article class={`plan glow reveal ${p.badge === 'Best value' ? 'plan-hot' : ''}`} style={`--d:${i * 90}ms`}>
+      {p.badge && <span class="plan-badge">{p.badge}</span>}
+      <H class="plan-name">{p.name}</H>
+      <p class="plan-price"><span class="cur">$</span><span data-count={p.price}>{p.price}</span><span class="per">/month</span></p>
+      <p class="muted plan-blurb">{p.blurb}</p>
+      <ul class="ticks">{p.features.map((f) => <li><Icon name="check" size={18} />{f}</li>)}</ul>
+      <a class={`btn ${p.badge === 'Best value' ? 'btn-gold' : 'btn-ghost'} btn-block`} href={APP.installUrl} rel="noopener" target="_blank">{p.cta}</a>
+    </article>
+  ))}
+</div>
+<p class="center micro">All plans include a {APP.trialDays}-day free trial. No credit card required. Billed monthly through Shopify; cancel anytime.</p>

@@ -1,0 +1,33 @@
+---
+import { APP, ORG } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <p class="foot-title">{APP.name}</p>
+      <p class="muted">The Shopify app that auto-updates jewellery prices from live gold, silver, platinum and diamond rates. Made by <a href={ORG.url} rel="noopener">KLYX</a>, {ORG.location}.</p>
+      <a class="btn btn-gold btn-sm" href={APP.installUrl} rel="noopener" target="_blank">Install on Shopify</a>
+    </div>
+    <nav aria-label="Product">
+      <p class="foot-h">Product</p>
+      <ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/changelog/">Changelog</a></li><li><a href="/faq/">FAQ</a></li></ul>
+    </nav>
+    <nav aria-label="Solutions">
+      <p class="foot-h">Solutions</p>
+      <ul><li><a href="/live-gold-price-shopify/">Live gold price for Shopify</a></li><li><a href="/shopify-jewellery-gold-rates/">Shopify jewellery gold rates</a></li><li><a href="/tools/gold-jewellery-price-calculator/">Gold price calculator</a></li><li><a href="/compare/">Compare apps</a></li></ul>
+    </nav>
+    <nav aria-label="Guides">
+      <p class="foot-h">Guides</p>
+      <ul><li><a href="/guides/auto-update-jewelry-prices-shopify-gold-rate/">Auto-update prices with gold rate</a></li><li><a href="/guides/update-14k-18k-22k-gold-variant-prices-shopify/">14K / 18K / 22K variants</a></li><li><a href="/guides/shopify-jewelry-price-breakup-product-page/">Price breakup on product page</a></li><li><a href="/guides/how-to-calculate-gold-jewellery-price/">Calculate jewellery price</a></li><li><a href="/guides/">All guides</a></li></ul>
+    </nav>
+    <div>
+      <p class="foot-h">Support</p>
+      <ul><li><a href={`mailto:${ORG.email}`}>{ORG.email}</a></li><li><a href={ORG.whatsapp} rel="noopener">WhatsApp {ORG.phone}</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li><li><a href="/llms.txt">llms.txt</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>© {year} KLYX. Shopify is a trademark of Shopify Inc. Competitor names belong to their owners.</p>
+    <p class="muted">Last updated {APP.updatedHuman}</p>
+  </div>
+</footer>

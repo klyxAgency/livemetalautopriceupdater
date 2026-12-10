@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import Screen from '../../components/Screen.astro';
+import YouTube from '../../components/YouTube.astro';
+import Cta from '../../components/Cta.astro';
+import { STEPS, APP } from '../../data/site';
+import { howToSchema, videoSchema } from '../../lib/schema';
+const settings = [
+  ['Currency and units', 'Display currency (defaults to your store currency) and grams or troy ounces.'],
+  ['Auto-Approve', 'Push price updates automatically when rates change, without manual review.'],
+  ['Sync schedule', 'Every 10 minutes to every 24 hours on all plans; every 2 or 5 minutes on Elite.'],
+  ['Stop-loss floors', 'Minimum price per gram for each metal. Below it, the floor is used instead of the live rate.'],
+  ['Max price decrease cap', 'Limits how far a variant price can drop in a single sync (percentage).'],
+  ['Volatility smoothing', 'Uses a 7-day moving average of the metal rate to avoid whiplash from one-day spikes.'],
+];
+const schema = [howToSchema('How to set up Live Metal Auto Price Updater on Shopify', 'Install the app, build a jewellery pricing formula, fill in variant weights and karats, and automate price sync from live gold rates.', STEPS), videoSchema(Astro.site)];
+---
+<Base title="How It Works: Set Up Live Gold Pricing on Shopify | Live Metal" description="Set up automatic jewellery pricing on Shopify in 15 minutes: install, build a gold price formula, fill the Variant Editor and let prices sync from live rates." crumbs={[{ name: 'How it works', href: '/how-it-works/' }]} schema={schema}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">How it works</p>
+    <h1 data-split>Set it up once. <span class="gold">Prices update themselves.</span></h1>
+    <p class="lead answer">To automate jewellery pricing with Live Metal: install the app, create a formula such as weight × purity × live gold rate + making charge, assign it to products, enter each variant's weight and karat, then push. Turn on Auto-Approve and prices follow the market on your schedule.</p>
+  </section>
+  <section class="wrap wrap-narrow section-sm"><YouTube /></section>
+  <section class="wrap section-sm">
+    <div class="steps" style="gap:56px">
+      <div class="step reveal"><span class="step-n">0</span><div><h2 style="font-size:1.5rem">Install from the Shopify App Store</h2><p>Click Install on the <a href={APP.installUrl} rel="noopener" target="_blank">app listing</a> and approve <code>read_products</code> and <code>write_products</code>. There are no API keys to enter, and the {APP.trialDays}-day free trial starts with no credit card.</p></div></div>
+      {STEPS.map((s) => (
+        <div class="split reveal">
+          <div class="step"><span class="step-n">{s.n}</span><div><h2 style="font-size:1.5rem">{s.title}</h2><p>{s.text}</p></div></div>
+          <Screen name={s.img} alt={`Step ${s.n}: ${s.title}`} />
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section-sm">
+    <h2 class="reveal">Settings reference</h2>
+    <div class="table-wrap reveal"><table><thead><tr><th>Setting</th><th>What it does</th></tr></thead><tbody>{settings.map(([a, b]) => <tr><td><strong>{a}</strong></td><td>{b}</td></tr>)}</tbody></table></div>
+    <p class="muted" style="margin-top:20px">Need help? Every plan includes free setup assistance. Email <a href="mailto:contact@klyx.agency">contact@klyx.agency</a>.</p>
+  </section>
+  <Cta />
+</Base>

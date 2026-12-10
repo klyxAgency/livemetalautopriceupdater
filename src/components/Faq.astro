@@ -1,0 +1,13 @@
+---
+import type { QA } from '../data/site';
+const { items, title, id = 'faq' } = Astro.props as { items: QA[]; title?: string; id?: string };
+---
+<div class="faq" id={id}>
+  {title && <h2 class="reveal">{title}</h2>}
+  {items.map((f) => (
+    <details class="faq-item reveal">
+      <summary><h3>{f.q}</h3><span class="faq-plus" aria-hidden="true"></span></summary>
+      <p class="answer">{f.a}</p>
+    </details>
+  ))}
+</div>

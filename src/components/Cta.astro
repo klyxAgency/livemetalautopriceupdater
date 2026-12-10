@@ -1,0 +1,16 @@
+---
+import { APP } from '../data/site';
+const { title = 'Stop updating jewellery prices by hand', text = `Install Live Metal, build one formula and let live gold rates price your whole catalogue. ${APP.trialDays}-day free trial, no credit card, free setup help.` } = Astro.props;
+---
+<section class="cta wrap reveal" aria-label="Get started">
+  <div class="cta-card glow">
+    <div class="cta-shine" aria-hidden="true"></div>
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <div class="btn-row center">
+      <a class="btn btn-gold btn-lg magnetic" href={APP.installUrl} rel="noopener" target="_blank">Install free on Shopify</a>
+      <a class="btn btn-ghost btn-lg" href="/how-it-works/">See how it works</a>
+    </div>
+    <p class="micro">From $9.99/month · Cancel anytime · Works on every Shopify plan</p>
+  </div>
+</section>

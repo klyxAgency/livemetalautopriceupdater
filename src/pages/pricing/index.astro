@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Pricing from '../../components/Pricing.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { FAQ, APP } from '../../data/site';
+import { faqSchema } from '../../lib/schema';
+const items = FAQ[2].items;
+const matrix: [string, string, string, string][] = [
+  ['Product variants', '3,000', 'Unlimited', 'Unlimited'],
+  ['Live rates (every minute)', '✓', '✓', '✓'],
+  ['Automatic sync', '10 min – 24 h', '10 min – 24 h', '2 / 5 min – 24 h'],
+  ['Formula builder and Variant Editor', '✓', '✓', '✓'],
+  ['Stop-loss floors and decrease cap', '✓', '✓', '✓'],
+  ['Volatility smoothing', '✓', '✓', '✓'],
+  ['Multi-currency', '✓', '✓', '✓ + FX controls'],
+  ['Product-page price breakup', '–', 'Set up for you', 'Custom design'],
+  ['API access', '–', '–', '✓'],
+  ['Support', 'Chat + free setup', 'Priority', 'Dedicated onboarding'],
+];
+---
+<Base title="Pricing: Automatic Gold Price Updates from $9.99 | Live Metal" description="Live Metal pricing: Standard $9.99, Premium $14.99, Elite $49.99/month. Automatic jewellery price updates on every plan. 7-day free trial, no card." crumbs={[{ name: 'Pricing', href: '/pricing/' }]} schema={[faqSchema(items)]}>
+  <section class="page-hero wrap center">
+    <p class="eyebrow" style="justify-content:center">Pricing</p>
+    <h1 data-split>Automation on <span class="gold">every plan</span></h1>
+    <p class="lead answer" style="margin-inline:auto">Live Metal costs $9.99/month (Standard), $14.99/month (Premium) or $49.99/month (Elite). Every plan includes automatic price updates from live gold rates, a {APP.trialDays}-day free trial and free setup help.</p>
+  </section>
+  <section class="wrap section-sm"><Pricing headingLevel="h2" /></section>
+  <section class="wrap section-sm">
+    <h2 class="reveal">Compare plans</h2>
+    <div class="table-wrap reveal"><table>
+      <thead><tr><th>Feature</th><th>Standard $9.99</th><th class="win">Premium $14.99</th><th>Elite $49.99</th></tr></thead>
+      <tbody>{matrix.map((r) => <tr><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
+    </table></div>
+    <p class="muted" style="margin-top:16px">Other Shopify gold price apps charge $29.99 to $150/month for automatic updates. <a href="/compare/">See the comparison →</a></p>
+  </section>
+  <section class="wrap wrap-narrow section-sm"><Faq items={items} title="Plans and billing" /></section>
+  <Cta />
+</Base>

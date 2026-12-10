@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Screen from '../../components/Screen.astro';
+import Cta from '../../components/Cta.astro';
+import { FEATURES, METALS, RATE_SOURCES, SYNC } from '../../data/site';
+const shots: Record<string, [string, string]> = {
+  'live-rates': ['dashboard', 'Dashboard with live gold, silver and platinum rates and AUTO / MANUAL mode per metal'],
+  'formula-builder': ['new-formula-1', 'Formula builder with custom variables and live price preview'],
+  'variant-editor': ['variant-editor', 'Variant Editor with weight, purity and making charge per variant'],
+  'stop-loss': ['settings', 'Settings with stop-loss floors, Auto-Approve and volatility smoothing'],
+};
+---
+<Base title="Features: Live Gold Rates, Formulas & Bulk Sync | Live Metal" description="Per-minute gold rates, automatic Shopify sync, a jewellery formula builder, Variant Editor, stop-loss floors, smoothing, multi-currency and price breakup." crumbs={[{ name: 'Features', href: '/features/' }]}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">Features</p>
+    <h1 data-split>Built for jewellery, <span class="gold">priced by the market</span></h1>
+    <p class="lead answer">Live Metal combines a live metal-rate feed, a jewellery pricing formula builder and Shopify's fastest bulk API, so every variant is priced from today's rate without manual work.</p>
+    <ul class="anchor-list">{FEATURES.map((f) => <li><a href={`#${f.id}`}>{f.title}</a></li>)}</ul>
+  </section>
+  {FEATURES.map((f, i) => (
+    <section class="section-sm" id={f.id}>
+      <div class={`wrap split ${i % 2 ? 'rev' : ''}`}>
+        <div class="reveal">
+          <div class="feat"><div class="f-ic"><Icon name={f.icon} /></div></div>
+          <h2>{f.title}</h2>
+          <p class="lead">{f.long}</p>
+          {f.id === 'live-rates' && <ul class="ticks">{RATE_SOURCES.map((s) => <li><Icon name="check" size={18} />{s}</li>)}</ul>}
+          {f.id === 'auto-sync' && <p class="callout answer">{SYNC.sentence}</p>}
+        </div>
+        <div class="reveal" style="--d:150ms">
+          {shots[f.id] ? <Screen name={shots[f.id][0]} alt={shots[f.id][1]} /> : (
+            <div class="card glow">
+              <p class="eyebrow">At a glance</p>
+              <p style="font-size:1.15rem;margin:0">{f.short}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  ))}
+  <section class="section-sm wrap">
+    <h2 class="reveal">Supported metals and purities</h2>
+    <div class="table-wrap reveal">
+      <table><thead><tr><th>Metal</th><th>Purity</th><th>Live rate</th></tr></thead>
+      <tbody>{METALS.map((m) => <tr><td>{m.name}</td><td>{m.purity}</td><td>{m.group === 'diamond' ? 'Your per-carat rate' : 'Auto (every minute) or manual'}</td></tr>)}</tbody></table>
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/app-icon.png';
+import { APP, NAV } from '../data/site';
+const path = Astro.url.pathname;
+---
+<header class="site-header" data-header>
+  <div class="wrap hdr">
+    <a href="/" class="brand" aria-label={`${APP.name} home`}>
+      <Image src={icon} alt="" width={36} height={36} loading="eager" class="brand-ic" />
+      <span class="brand-tx"><strong>Live Metal</strong><small>Auto Price Updater</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul>
+        {NAV.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+      <a class="btn btn-gold nav-cta-m" href={APP.installUrl} rel="noopener" target="_blank">Install free on Shopify</a>
+    </nav>
+    <div class="hdr-act">
+      <a class="btn btn-gold btn-sm magnetic hdr-cta" href={APP.installUrl} rel="noopener" target="_blank">Install free</a>
+      <button class="nav-toggle" aria-controls="nav" aria-expanded="false" aria-label="Open menu" data-nav-toggle><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects: legacy .html URLs → clean URLs
+/faq.html        /faq/            301
+/tutorial.html   /how-it-works/   301
+/changelog.html  /changelog/      301
+/privacy.html    /privacy/        301
+/terms.html      /terms/          301
+/tools           /tools/gold-jewellery-price-calculator/ 301
+/tools/          /tools/gold-jewellery-price-calculator/ 301
+/sitemap.xml     /sitemap-index.xml 301

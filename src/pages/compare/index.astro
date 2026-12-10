@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import CompareCards from '../../components/CompareCards.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { APP, COMPETITORS, LM_YEARLY, yearly } from '../../data/site';
+import { faqSchema } from '../../lib/schema';
+const rows: [string, string, ...string[]][] = [
+  ['Automatic updates from', '$9.99/mo', '$39/mo', '$29.99/mo', '$39.99/mo', '$150/mo', '$50/mo'],
+  ['Cost per year (automatic)', `$${LM_YEARLY}`, ...COMPETITORS.map((c) => `$${yearly(c.autoPrice).toLocaleString('en-US')}`)],
+  ['Sync frequency', '10 min – 24 h (2 min Elite)', 'Nightly', '12 h', 'Not stated', 'Delayed spot', 'Few minutes'],
+  ['Stop-loss / price floor from', '$9.99/mo', 'Not listed', '$19.99/mo', '$39.99/mo', '$150/mo', '$50/mo'],
+  ['Unlimited variants', '$14.99/mo', '$79/mo', 'Max 50,000', 'Max 50,000', 'Not stated', 'Not stated'],
+  ['IBJA (India) + MintJewels (UAE)', 'Both', 'IBJA only', 'Not listed', 'Not listed', 'Not listed', 'Not listed'],
+  ['Making charges + diamonds in formula', 'Yes', 'Not listed', 'Not listed', 'Not listed', 'Not listed', 'Not listed'],
+  ['Free setup assistance', 'Every plan', '$79/mo plan', 'Not listed', 'Not listed', 'Not listed', 'Not listed'],
+];
+const faq = [
+  { q: 'What is the best Shopify gold price updater app?', a: 'Live Metal Auto Price Updater offers the most for the price: automatic updates, custom formulas with making charges and diamonds, stop-loss protection and per-minute rates from IBJA, MintJewels and eBullion, from $9.99/month. Other apps charge $29.99 to $150/month for automatic updates.' },
+  { q: 'What is the cheapest Shopify app with automatic gold price updates?', a: `Live Metal, at $9.99/month. Based on App Store listings checked ${APP.compareCheckedHuman}, the next cheapest automatic plans are GoldSync at $29.99, MetalIQ at $39, GPE at $39.99, Gold Feed at $50 and nFusion at $150 per month.` },
+  { q: 'Which Shopify gold price apps support IBJA and UAE rates?', a: 'Live Metal fetches IBJA benchmark rates for India and MintJewels rates for the UAE, alongside eBullion and other providers, every minute. MetalIQ lists IBJA only.' },
+];
+---
+<Base title="Best Shopify Gold Price Updater Apps (2026) Compared | Live Metal" description="Live Metal vs MetalIQ, GoldSync, GPE, nFusion and Gold Feed: what automatic jewellery pricing costs, how often each app syncs and which features you get." ogImage="/og/compare.png" crumbs={[{ name: 'Compare', href: '/compare/' }]} schema={[faqSchema(faq)]}>
+  <section class="page-hero wrap">
+    <p class="eyebrow">Compare</p>
+    <h1 data-split>Best Shopify gold price updater apps, <span class="gold">compared</span></h1>
+    <p class="lead answer">Live Metal automates Shopify jewellery pricing from $9.99/month. MetalIQ, GoldSync, GPE, nFusion and Gold Feed charge $29.99 to $150/month for automatic updates. Here is how all six compare on cost, sync speed and features.</p>
+    <p class="note">Updated {APP.compareCheckedHuman} from each app's public Shopify App Store listing.</p>
+  </section>
+  <section class="wrap section-sm">
+    <div class="table-wrap reveal"><table>
+      <caption>Prices in USD. Yearly cost = cheapest automatic plan × 12, billed monthly.</caption>
+      <thead><tr><th></th><th class="win">Live Metal</th>{COMPETITORS.map((c) => <th>{c.name}</th>)}</tr></thead>
+      <tbody>{rows.map((r) => <tr><td><strong>{r[0]}</strong></td><td class="win">{r[1]}</td>{r.slice(2).map((v) => <td>{v}</td>)}</tr>)}</tbody>
+    </table></div>
+  </section>
+  <section class="wrap section-sm">
+    <h2 class="reveal">Head-to-head comparisons</h2>
+    <CompareCards />
+  </section>
+  <section class="wrap wrap-narrow section-sm"><Faq items={faq} title="Frequently asked questions" /></section>
+  <section class="wrap wrap-narrow"><p class="note">Live Metal Auto Price Updater is made by KLYX. Competitor details are taken from public Shopify App Store listings and may change; please check each listing before deciding. Other product names and trademarks belong to their owners and are shown for identification only. KLYX is not affiliated with them.</p></section>
+  <Cta />
+</Base>
