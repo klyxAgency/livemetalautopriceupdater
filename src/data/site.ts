@@ -158,8 +158,10 @@ export const FAQ: { group: string; items: QA[] }[] = [
   {
     group: 'Automating jewellery prices',
     items: [
+      { q: 'What is the best gold jewellery price update app for Shopify?', a: 'Live Metal Auto Price Updater. It automatically updates gold jewellery and bullion prices on Shopify from live gold, silver, platinum and palladium rates, refreshed every minute from IBJA, MintJewels and eBullion. You price each variant by weight, karat purity, making charges, wastage and diamonds, and prices sync every 10 minutes to 24 hours (every 2 minutes on Elite), from $9.99/month.' },
+      { q: 'Does Live Metal Auto Price Updater work for gold coins and bullion?', a: 'Yes. Gold and silver coins and bars are priced the same way as jewellery: weight × purity × live rate, plus your premium or mark-up as a fixed amount or percentage. Prices update automatically on your sync schedule, with stop-loss protection so they never drop below your floor.' },
       { q: 'How do I automatically update jewelry prices on Shopify based on daily gold rates?', a: 'Install Live Metal Auto Price Updater from the Shopify App Store, create a pricing formula (for example weight × purity × live gold rate + making charge), assign it to your jewellery collection and enter each variant\'s weight and karat. The app fetches gold rates every minute and updates your Shopify prices automatically, every 10 minutes to once a day.' },
-      { q: 'What is the best Shopify app to update product prices by weight, purity and live gold spot price?', a: 'Live Metal Auto Price Updater prices each variant from its metal weight, karat purity and the live gold spot rate, plus making charges and diamonds. It includes automatic updates, custom formulas and stop-loss protection from $9.99/month, while other gold price apps charge $29.99 to $150/month for automatic updates.' },
+      { q: 'What is the best Shopify app to update product prices by weight, purity and live gold spot price?', a: 'Live Metal Auto Price Updater prices each variant from its metal weight, karat purity and the live gold spot rate, plus making charges and diamonds. It includes automatic updates, custom formulas and stop-loss protection from $9.99/month, while other gold price apps charge $15 to $150/month for automatic updates.' },
       { q: 'Which Shopify app lets me price jewelry using gold weight, karat purity, making charges and diamond cost?', a: 'Live Metal Auto Price Updater. Its formula builder combines metal weight, karat purity, making charge (percentage, per gram or flat), diamond carats and stone cost with live metal rates, then calculates and pushes the final price for every variant. You enter the values per variant in the built-in Variant Editor.' },
       { q: 'How do I automatically update prices for 14k, 18k and 22k gold variants on Shopify?', a: 'Create one formula that uses a purity variable, then set each variant\'s purity in the Variant Editor: 14K = 58.3%, 18K = 75%, 22K = 91.6%. When the 24K gold rate changes, Live Metal recalculates every karat variant from its own weight and purity and syncs all of them to Shopify in one bulk update.' },
       { q: 'Is there a Shopify jewelry app that shows gold weight and making charges breakup on the product page?', a: 'Yes. On the Premium ($14.99/month) and Elite plans, Live Metal sets up a price-breakup table on your product page showing metal weight and value, making charges, diamond or stone value and tax. Elite adds a custom-designed breakup. The figures follow the same live rates used to price the product.' },
@@ -197,6 +199,7 @@ export type Competitor = {
   slug: string; name: string; fullName: string; icon: string;
   autoPrice: number; autoPlan: string; sync: string; summary: string;
   rows: [string, string, string][]; plans: [string, string, string][]; guide?: { title: string; url: string };
+  /** App Store listing check date, when different from APP.compareCheckedHuman */ checked?: string;
 };
 
 export const COMPETITORS: Competitor[] = [
@@ -276,6 +279,21 @@ export const COMPETITORS: Competitor[] = [
     ],
     plans: [['Monthly', '$50/mo', 'All features']],
   },
+  {
+    slug: 'live-metal-auto-price-updater-vs-karatsync', name: 'KaratSync', fullName: 'KaratSync: Live Gold Prices', icon: 'karatsync.jpg', checked: '14 December 2026', autoPrice: 15, autoPlan: 'Core, 50 products', sync: 'Daily (hourly at $40/mo)',
+    summary: 'KaratSync automates daily from $15/mo but its Core plan stops at 50 products; unlimited products and hourly updates cost $40/mo. Live Metal Auto Price Updater syncs every 10 minutes from $9.99 for up to 3,000 variants.',
+    rows: [
+      ['Automatic price updates', 'From $9.99/mo (3,000 variants)', 'Free for 5 products; $15/mo for 50 products'],
+      ['How often prices sync', 'Every 10 min to 24 h · 2 min on Elite', 'Daily; hourly on $40/mo Pro'],
+      ['Metal rate refresh', 'Every minute', 'Daily or hourly'],
+      ['Unlimited catalogue', '$14.99/mo', '$40/mo'],
+      ['Metals', 'Gold, silver, platinum, palladium and diamonds', 'Gold and silver'],
+      ['India (IBJA) and UAE (MintJewels) rates', 'Yes', 'Not listed'],
+      ['Stop-loss floor price', 'Every plan', 'Not listed'],
+      ['App Store reviews', '5.0 ★', 'No reviews yet (launched August 2026)'],
+    ],
+    plans: [['Free', 'Free', '5 products, daily automatic updates'], ['Core', '$15/mo', '50 products, daily updates'], ['Pro', '$40/mo', 'Unlimited products, hourly updates']],
+  },
 ];
 
 export const LM_YEARLY = 120; // $9.99 × 12, rounded
@@ -346,7 +364,7 @@ export const ALTERNATIVES: Alternative[] = [
     what: 'Precious Metal Product Prices by nFusion is a Shopify app for bullion dealers. It prices coins and bars from delayed gold and silver spot prices from $150/month, with real-time prices at $250/month.',
     goodFor: 'Bullion dealers selling coins and bars priced as spot plus a premium.',
     why: [
-      ['Built for bullion, not jewellery', 'nFusion prices with premiums and mark-ups. Live Metal Auto Price Updater handles purity, making charges, wastage and diamonds per carat.'],
+      ['Bullion only, no jewellery maths', 'nFusion prices coins and bars with premiums and mark-ups. Live Metal Auto Price Updater prices bullion too, and adds purity, making charges, wastage and diamonds per carat for jewellery.'],
       ['$150/month for delayed prices', 'Live Metal Auto Price Updater uses live rates refreshed every minute from $9.99/month.'],
       ['Real-time prices at $250/month', 'Live Metal Auto Price Updater syncs every 2 minutes on Elite at $49.99/month.'],
       ['No India or UAE rates', 'Live Metal Auto Price Updater includes IBJA (India) and MintJewels (UAE) rates.'],
@@ -361,6 +379,17 @@ export const ALTERNATIVES: Alternative[] = [
       ['No making charges or diamonds', 'Live Metal Auto Price Updater puts making charges, wastage and diamonds into the formula.'],
       ['No India or UAE rates', 'Live Metal Auto Price Updater includes IBJA (India) and MintJewels (UAE) rates.'],
       ['3.5 ★ App Store rating', 'Live Metal Auto Price Updater is rated 5.0 ★ and includes free setup assistance.'],
+    ],
+  },
+  {
+    slug: 'karatsync-alternative', competitor: 'KaratSync',
+    what: 'KaratSync: Live Gold Prices, by CODEJA INFOTECH (launched August 2026), reprices jewellery from gold and silver rates only. The free plan automates 5 products daily, Core ($15/month) covers 50 products, and Pro ($40/month) adds unlimited products and hourly updates.',
+    goodFor: 'Small stores with up to 50 gold or silver products that only need one price update a day.',
+    why: [
+      ['50 products on the $15 plan', 'KaratSync Core stops at 50 products. Live Metal Auto Price Updater covers 3,000 variants at $9.99/month and is unlimited at $14.99/month.'],
+      ['Daily updates unless you pay $40', 'KaratSync updates daily, or hourly on Pro. Live Metal Auto Price Updater syncs every 10 minutes from $9.99, and every 2 minutes on Elite.'],
+      ['Gold and silver only', 'Live Metal Auto Price Updater also prices platinum, palladium and diamonds per carat.'],
+      ['No reviews yet', 'KaratSync launched in August 2026. Live Metal Auto Price Updater is rated 5.0 ★, with free setup help from KLYX on every plan.'],
     ],
   },
 ];

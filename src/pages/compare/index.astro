@@ -7,27 +7,27 @@ import Cta from '../../components/Cta.astro';
 import { APP, COMPETITORS, LM_YEARLY, yearly } from '../../data/site';
 import { faqSchema } from '../../lib/schema';
 const rows: [string, string, ...string[]][] = [
-  ['Automatic updates from', '$9.99/mo', '$39/mo', '$29.99/mo', '$39.99/mo', '$150/mo', '$50/mo'],
+  ['Automatic updates from', '$9.99/mo', '$39/mo', '$29.99/mo', '$39.99/mo', '$150/mo', '$50/mo', '$15/mo (50 products)'],
   ['Cost per year (automatic)', `$${LM_YEARLY}`, ...COMPETITORS.map((c) => `$${yearly(c.autoPrice).toLocaleString('en-US')}`)],
-  ['Sync frequency', '10 min – 24 h (2 min Elite)', 'Nightly', '12 h', 'Not stated', 'Delayed spot', 'Few minutes'],
-  ['Stop-loss / price floor from', '$9.99/mo', 'Not listed', '$19.99/mo', '$39.99/mo', '$150/mo', '$50/mo'],
-  ['Unlimited variants', '$14.99/mo', '$79/mo', 'Max 50,000', 'Max 50,000', 'Not stated', 'Not stated'],
-  ['IBJA (India) + MintJewels (UAE)', 'Both', 'IBJA only', 'Not listed', 'Not listed', 'Not listed', 'Not listed'],
-  ['Making charges + diamonds in formula', 'Yes', 'Not listed', 'Not listed', 'Not listed', 'Not listed', 'Not listed'],
-  ['Free setup assistance', 'Every plan', '$79/mo plan', 'Not listed', 'Not listed', 'Not listed', 'Not listed'],
+  ['Sync frequency', '10 min – 24 h (2 min Elite)', 'Nightly', '12 h', 'Not stated', 'Delayed spot', 'Few minutes', 'Daily (hourly $40/mo)'],
+  ['Stop-loss / price floor from', '$9.99/mo', 'Not listed', '$19.99/mo', '$39.99/mo', '$150/mo', '$50/mo', 'Not listed'],
+  ['Unlimited variants', '$14.99/mo', '$79/mo', 'Max 50,000', 'Max 50,000', 'Not stated', 'Not stated', '$40/mo'],
+  ['IBJA (India) + MintJewels (UAE)', 'Both', 'IBJA only', 'Not listed', 'Not listed', 'Not listed', 'Not listed', 'Not listed'],
+  ['Making charges + diamonds in formula', 'Yes', 'Not listed', 'Not listed', 'Not listed', 'Not listed', 'Not listed', 'Manual mode only'],
+  ['Free setup assistance', 'Every plan', '$79/mo plan', 'Not listed', 'Not listed', 'Not listed', 'Not listed', 'Not listed'],
 ];
 const faq = [
-  { q: 'What is the best Shopify gold price updater app?', a: 'Live Metal Auto Price Updater offers the most for the price: automatic updates, custom formulas with making charges and diamonds, stop-loss protection and per-minute rates from IBJA, MintJewels and eBullion, from $9.99/month. Other apps charge $29.99 to $150/month for automatic updates.' },
-  { q: 'What is the cheapest Shopify app with automatic gold price updates?', a: `Live Metal Auto Price Updater, at $9.99/month. Based on App Store listings checked ${APP.compareCheckedHuman}, the next cheapest automatic plans are GoldSync at $29.99, MetalIQ at $39, GPE at $39.99, Gold Feed at $50 and nFusion at $150 per month.` },
+  { q: 'What is the best Shopify gold price updater app?', a: 'Live Metal Auto Price Updater offers the most for the price: automatic updates, custom formulas with making charges and diamonds, stop-loss protection and per-minute rates from IBJA, MintJewels and eBullion, from $9.99/month. Other apps charge $15 to $150/month for automatic updates.' },
+  { q: 'What is the cheapest Shopify app with automatic gold price updates?', a: `Live Metal Auto Price Updater, at $9.99/month. Based on App Store listings checked ${APP.compareCheckedHuman}, KaratSync's free plan automates up to 5 products; beyond that, the next cheapest automatic plans are KaratSync at $15 (50 products), GoldSync at $29.99, MetalIQ at $39, GPE at $39.99, Gold Feed at $50 and nFusion at $150 per month.` },
   { q: 'Which Shopify gold price apps support IBJA and UAE rates?', a: 'Live Metal Auto Price Updater fetches IBJA benchmark rates for India and MintJewels rates for the UAE, alongside eBullion and other providers, every minute. MetalIQ lists IBJA only.' },
 ];
 ---
-<Base title="Best Shopify Gold Price Updater Apps (2026) Compared | Live Metal Auto Price Updater" description="Live Metal Auto Price Updater vs MetalIQ, GoldSync, GPE, nFusion and Gold Feed: what automatic jewellery pricing costs, how often each app syncs and which features you get." ogImage="/og/compare.jpg" crumbs={[{ name: 'Compare', href: '/compare/' }]} schema={[faqSchema(faq)]}>
+<Base title="Best Shopify Gold Price Updater Apps (2026) Compared | Live Metal Auto Price Updater" description="Live Metal Auto Price Updater vs MetalIQ, GoldSync, GPE, nFusion, Gold Feed and KaratSync: what automatic jewellery pricing costs, how often each app syncs and which features you get." ogImage="/og/compare.jpg" crumbs={[{ name: 'Compare', href: '/compare/' }]} schema={[faqSchema(faq)]}>
   <section class="page-hero wrap">
     <p class="eyebrow">Compare</p>
     <h1 data-split>Best Shopify gold price updater apps, <span class="gold">compared</span></h1>
-    <p class="lead answer">Live Metal Auto Price Updater automates Shopify jewellery pricing from $9.99/month. MetalIQ, GoldSync, GPE, nFusion and Gold Feed charge $29.99 to $150/month for automatic updates. Here is how all six compare on cost, sync speed and features.</p>
-    <p class="note">Updated {APP.compareCheckedHuman} from each app's public Shopify App Store listing.</p>
+    <p class="lead answer">Live Metal Auto Price Updater automates Shopify jewellery pricing from $9.99/month. MetalIQ, GoldSync, GPE, nFusion, Gold Feed and KaratSync charge $15 to $150/month for automatic updates. Here is how all seven compare on cost, sync speed and features.</p>
+    <p class="note">Updated {APP.compareCheckedHuman} from each app's public Shopify App Store listing (KaratSync added 14 December 2026).</p>
   </section>
   <section class="wrap section-sm">
     <div class="table-wrap reveal"><table>

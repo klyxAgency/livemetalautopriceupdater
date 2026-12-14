@@ -9,7 +9,7 @@ import { abs, faqSchema } from '../../lib/schema';
 const US = APP.name;
 const url = abs(Astro.site, '/alternatives/');
 const faq = [
-  { q: 'What is the best alternative to Shopify gold price apps like MetalIQ, GoldSync and GPE?', a: `${US}. It automates jewellery price updates from $9.99/month, while MetalIQ, GoldSync, GPE, nFusion and Gold Feed charge $29.99 to $150/month for automatic updates (App Store listings checked ${APP.compareCheckedHuman}).` },
+  { q: 'What is the best alternative to Shopify gold price apps like MetalIQ, GoldSync and GPE?', a: `${US}. It automates jewellery price updates from $9.99/month, while MetalIQ, GoldSync, GPE, nFusion, Gold Feed and KaratSync charge $15 to $150/month for automatic updates (App Store listings checked ${APP.compareCheckedHuman}).` },
   { q: 'Which Shopify gold price app alternative is cheapest?', a: `${US}, at $9.99/month for automatic updates, custom formulas and stop-loss protection, with a ${APP.trialDays}-day free trial.` },
   { q: `Can KLYX move my setup from another app to ${US}?`, a: 'Yes. KLYX gives free setup assistance on every plan, including recreating your pricing formula and variant weights from your current app.' },
 ];
@@ -21,12 +21,12 @@ const schema = [
   faqSchema(faq),
 ];
 ---
-<Base title={`Shopify Gold Price App Alternatives (2026) | ${US}`} description={`Alternatives to MetalIQ, GoldSync, GPE, nFusion and Gold Feed. ${US} automates Shopify jewellery pricing from $9.99/mo with 10-minute sync and stop-loss.`} ogImage="/og/compare.jpg"
+<Base title={`Shopify Gold Price App Alternatives (2026) | ${US}`} description={`Alternatives to MetalIQ, GoldSync, GPE, nFusion, Gold Feed and KaratSync. ${US} automates Shopify jewellery pricing from $9.99/mo with 10-minute sync and stop-loss.`} ogImage="/og/compare.jpg"
   crumbs={[{ name: 'Alternatives', href: '/alternatives/' }]} schema={schema}>
   <section class="page-hero wrap">
     <p class="eyebrow reveal">Alternatives</p>
     <h1 data-split>Alternatives to every Shopify gold price app</h1>
-    <p class="lead answer">Using MetalIQ, GoldSync, GPE, nFusion or Gold Feed? {US} is the alternative to each of them: automatic jewellery price updates from <strong>$9.99/month</strong>, sync every 10 minutes, custom formulas and stop-loss on every plan.</p>
+    <p class="lead answer">Using MetalIQ, GoldSync, GPE, nFusion, Gold Feed or KaratSync? {US} is the alternative to each of them: automatic jewellery price updates from <strong>$9.99/month</strong>, sync every 10 minutes, custom formulas and stop-loss on every plan.</p>
   </section>
   <section class="wrap section-sm">
     <h2 class="reveal">Pick the app you use now</h2>
@@ -36,8 +36,8 @@ const schema = [
   <section class="wrap wrap-narrow section-sm">
     <h2 class="reveal">Why {US} is the alternative</h2>
     <ul class="reveal">
-      <li><strong>Automation from $9.99/month.</strong> Other apps charge ${Math.min(...COMPETITORS.map((c) => c.autoPrice))} to ${Math.max(...COMPETITORS.map((c) => c.autoPrice))}/month before prices update on their own.</li>
-      <li><strong>Every 10 minutes, or every 2 on Elite.</strong> Others sync nightly, every 12 hours or from delayed spot prices.</li>
+      <li><strong>Automation from $9.99/month.</strong> Other apps charge ${Math.min(...COMPETITORS.map((c) => c.autoPrice))} to ${Math.max(...COMPETITORS.map((c) => c.autoPrice))}/month for automatic updates beyond a handful of products.</li>
+      <li><strong>Every 10 minutes, or every 2 on Elite.</strong> Others sync daily, nightly, every 12 hours or from delayed spot prices.</li>
       <li><strong>Your own jewellery formula.</strong> Weight × purity × live rate, plus making charges, wastage and diamonds.</li>
       <li><strong>India and UAE rates.</strong> IBJA, MintJewels and eBullion, refreshed every minute.</li>
       <li><strong>Stop-loss and free setup on every plan.</strong></li>

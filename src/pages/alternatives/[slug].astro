@@ -25,7 +25,7 @@ const steps = [
 ];
 const faq = [
   { q: `What is the best ${c.name} alternative for Shopify?`, a: `${US}. It automates jewellery price updates from $9.99/month, against $${c.autoPrice}/month for ${c.name}'s cheapest automatic plan (${c.autoPlan}), and syncs as often as every 10 minutes (every 2 minutes on Elite) with stop-loss protection on every plan.` },
-  { q: `Is there a cheaper alternative to ${c.name}?`, a: `Yes. ${US} costs $${LM_YEARLY} a year for automatic updates, against $${yearly(c.autoPrice).toLocaleString('en-US')} a year for ${c.name}: a saving of about $${save.toLocaleString('en-US')} a year, based on App Store listings checked ${APP.compareCheckedHuman}.` },
+  { q: `Is there a cheaper alternative to ${c.name}?`, a: `Yes. ${US} costs $${LM_YEARLY} a year for automatic updates, against $${yearly(c.autoPrice).toLocaleString('en-US')} a year for ${c.name}: a saving of about $${save.toLocaleString('en-US')} a year, based on App Store listings checked ${c.checked ?? APP.compareCheckedHuman}.` },
   { q: `How do I switch from ${c.name} to ${US}?`, a: `Install ${US}, recreate your formula in the Formula Builder, assign it to products and enter variant weights, then push prices and turn on Auto-Approve. KLYX gives free setup assistance on every plan, so you can ask the team to move your setup for you.` },
   { q: `Will switching from ${c.name} change my prices?`, a: `Not until you approve them. ${US} shows a before-and-after preview of every variant, and nothing is pushed to Shopify until you confirm or turn on Auto-Approve.` },
   { q: `How often does ${US} update prices?`, a: SYNC.sentence },
@@ -81,7 +81,7 @@ const schema = [
       <div class="kpi card glow reveal" style="--d:160ms"><b class="gold">${save.toLocaleString('en-US')}</b><span>Saved per year</span></div>
     </div>
     <div class="table-wrap reveal" style="margin-top:24px"><table>
-      <caption>From each app's public Shopify App Store listing, checked {APP.compareCheckedHuman}.</caption>
+      <caption>From each app's public Shopify App Store listing, checked {c.checked ?? APP.compareCheckedHuman}.</caption>
       <thead><tr><th></th><th>{c.name}</th><th class="win">{US} (alternative)</th></tr></thead>
       <tbody>{c.rows.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[2]}</td><td class="win">{r[1]}</td></tr>)}</tbody>
     </table></div>
@@ -97,6 +97,6 @@ const schema = [
 
   <section class="wrap wrap-narrow section-sm"><Faq items={faq} title="Frequently asked questions" /></section>
   <section class="wrap section-sm"><h2 class="reveal">Alternatives to other Shopify gold price apps</h2><AltCards exclude={a.slug} /><p style="margin-top:20px"><a href="/alternatives/">All alternatives →</a></p></section>
-  <section class="wrap wrap-narrow"><p class="note">Details about {c.name} come from its public Shopify App Store listing on {APP.compareCheckedHuman}. Prices are in USD and may change. {c.fullName} is a trademark of its owner; KLYX is not affiliated with it.</p></section>
+  <section class="wrap wrap-narrow"><p class="note">Details about {c.name} come from its public Shopify App Store listing on {c.checked ?? APP.compareCheckedHuman}. Prices are in USD and may change. {c.fullName} is a trademark of its owner; KLYX is not affiliated with it.</p></section>
   <Cta />
 </Base>

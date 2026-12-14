@@ -59,7 +59,7 @@ async function og(file, title, chips, shot) {
     .flatten({ background: '#07060a' }).jpeg({ quality: 80, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile(out(`og/${file}.jpg`));
 }
 await og('default', 'Auto-update jewellery prices from live gold rates', ['Live rates every minute', '14K · 18K · 22K'], 'dashboard');
-await og('compare', 'Shopify gold price apps compared', ['$9.99 vs $29.99–$150/mo', '6 apps'], 'formulas');
+await og('compare', 'Shopify gold price apps compared', ['$9.99 vs $15–$150/mo', '7 apps'], 'formulas');
 await og('guides', 'Shopify jewellery pricing guides', ['Gold rates', 'Making charges', 'CSV'], 'variant-editor');
 await og('calculator', 'Gold jewellery price calculator', ['Weight × purity × rate', 'Free'], 'new-formula-2');
 console.log('assets generated');

@@ -11,8 +11,8 @@ import Cta from '../components/Cta.astro';
 import { APP, FEATURES, STEPS, METALS, COMPETITORS, FAQ, HOME_FAQ, VIDEOS, KEYWORD_SOLUTIONS, LM_YEARLY, yearly } from '../data/site';
 import { faqSchema, allVideosSchema, howToSchema } from '../lib/schema';
 
-const title = 'Auto Update Gold Price on Shopify | Live Metal Price Updater';
-const description = 'Shopify app that auto-updates jewellery prices from live gold, silver and platinum rates. Price by weight, karat and making charges. From $9.99/mo.';
+const title = 'Auto Update Gold Jewellery & Bullion Prices on Shopify | Live Metal Auto Price Updater';
+const description = 'Gold jewellery price update app for Shopify. Auto-update jewellery and bullion prices from live gold, silver and platinum rates by weight, karat and making charges. From $9.99/mo.';
 const schema = [
   faqSchema(HOME_FAQ),
   ...allVideosSchema(Astro.site),
@@ -30,8 +30,8 @@ const [mainVideo, ...moreVideos] = VIDEOS;
     <div class="wrap hero-grid">
       <div>
         <a class="pill" href="/pricing/"><b>New</b> 2-minute price sync on Elite →</a>
-        <h1 data-split>Auto-update Shopify jewellery prices with <span class="gold">live gold rates</span></h1>
-        <p class="lead">The gold price updater for Shopify. Live Metal recalculates every ring, chain and bangle from the live gold, silver, platinum and diamond rate, using <strong>your</strong> formula: weight × purity × rate + making charges. No spreadsheets. No manual edits.</p>
+        <h1 data-split>Auto-update gold jewellery prices on Shopify, <span class="gold">bullion too</span></h1>
+        <p class="lead">The gold jewellery price update app for Shopify. Live Metal Auto Price Updater recalculates every ring, chain, bangle, coin and bar from the live gold, silver, platinum and diamond rate, using <strong>your</strong> formula: weight × purity × rate + making charges. No spreadsheets. No manual edits.</p>
         <div class="btn-row">
           <a class="btn btn-gold btn-lg magnetic" href={APP.installUrl} rel="noopener" target="_blank">Install free on Shopify <Icon name="arrow" size={18} /></a>
           <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
@@ -57,8 +57,8 @@ const [mainVideo, ...moreVideos] = VIDEOS;
       <div class="split">
         <div class="reveal">
           <p class="eyebrow">What is Live Metal?</p>
-          <h2>The automatic gold price updater for Shopify jewellers</h2>
-          <p class="answer lead">Live Metal Auto Price Updater is a Shopify app that automatically updates jewellery prices from live metal rates. It fetches gold, silver, platinum and palladium rates every minute from IBJA, MintJewels and eBullion, recalculates each variant with your pricing formula, and pushes new prices to Shopify in bulk, every 10 minutes to once a day.</p>
+          <h2>The gold jewellery price update app for Shopify</h2>
+          <p class="answer lead">Live Metal Auto Price Updater is a Shopify app that automatically updates gold jewellery and bullion prices from live metal rates. It fetches gold, silver, platinum and palladium rates every minute from IBJA, MintJewels and eBullion, recalculates each variant with your pricing formula, and pushes new prices to Shopify in bulk, every 10 minutes to once a day.</p>
         </div>
         <div class="stats">
           <div class="stat glow reveal"><b class="gold">60s</b><span>Live rate refresh</span></div>
@@ -205,7 +205,7 @@ const [mainVideo, ...moreVideos] = VIDEOS;
         <div class="reveal">
           <p class="eyebrow">Compare</p>
           <h2>Automatic gold pricing for a fraction of the cost</h2>
-          <p class="answer">Most Shopify gold price apps only automate updates on plans costing $29.99 to $150 a month. Live Metal includes automatic updates, custom formulas and stop-loss protection from $9.99.</p>
+          <p class="answer">Most Shopify gold price apps only automate updates on plans costing $15 to $150 a month. Live Metal includes automatic updates, custom formulas and stop-loss protection from $9.99.</p>
           <p class="note">Cheapest plan with automatic updates, billed monthly for 12 months. Source: Shopify App Store listings, checked {APP.compareCheckedHuman}.</p>
         </div>
         <div class="bars card glow reveal" role="img" aria-label="Yearly cost of automatic price updates by app">
