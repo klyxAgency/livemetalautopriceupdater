@@ -298,6 +298,7 @@ export const NAV = [
   { href: '/how-it-works/', label: 'How it works' },
   { href: '/pricing/', label: 'Pricing' },
   { href: '/compare/', label: 'Compare' },
+  { href: '/alternatives/', label: 'Alternatives' },
   { href: '/guides/', label: 'Guides' },
   { href: '/faq/', label: 'FAQ' },
 ];

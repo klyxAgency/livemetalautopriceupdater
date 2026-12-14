@@ -116,11 +116,11 @@ code, pre { font-family: var(--mono); }
 .nav-cta-m { width: 100%; }
 .hdr-cta { display: none; }
 @media (min-width: 480px) { .hdr-cta { display: inline-flex; } }
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .nav-toggle, .nav-cta-m { display: none; }
   .nav { position: static; opacity: 1; visibility: visible; transform: none; background: none; backdrop-filter: none; border: 0; padding: 0; overflow: visible; max-height: none; }
   .nav ul { display: flex; gap: 4px; margin: 0; }
-  .nav li a { border: 0; padding: 8px 14px; font-size: .94rem; border-radius: 999px; color: #d8d0c2; }
+  .nav li a { border: 0; padding: 8px 14px; font-size: .94rem; border-radius: 999px; color: #d8d0c2; white-space: nowrap; }
   .nav li a:hover, .nav li a[aria-current="page"] { background: rgba(232,192,105,.08); }
 }
 
