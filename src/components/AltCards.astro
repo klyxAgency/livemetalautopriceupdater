@@ -1,0 +1,25 @@
+---
+// One row per competitor: their app → Live Metal Auto Price Updater as the alternative.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { APP, ALTERNATIVES, COMPETITORS, saving } from '../data/site';
+const icons = import.meta.glob<{ default: ImageMetadata }>('../assets/compare/*', { eager: true });
+const us = icons['../assets/compare/live-metal.jpg'].default;
+const { exclude } = Astro.props as { exclude?: string };
+const items = ALTERNATIVES.filter((a) => a.slug !== exclude).map((a) => ({ a, c: COMPETITORS.find((c) => c.name === a.competitor)! }));
+---
+<div class="alt-list">
+  {items.map(({ a, c }, i) => (
+    <a class="alt-row card glow reveal" href={`/alternatives/${a.slug}/`} style={`--d:${(i % 3) * 70}ms`}>
+      <span class="alt-side">
+        <Image src={icons[`../assets/compare/${c.icon}`].default} alt={`${c.fullName} Shopify app icon`} width={44} height={44} class="alt-ic" />
+        <span><span class="alt-tag">App</span><b>{c.name}</b><span class="muted">From ${c.autoPrice}/mo · {c.sync}</span></span>
+      </span>
+      <span class="alt-arrow gold" aria-hidden="true">→</span>
+      <span class="alt-side">
+        <Image src={us} alt={`${APP.name} app icon`} width={44} height={44} class="alt-ic" />
+        <span><span class="alt-tag">Alternative</span><b>{APP.name}</b><span class="muted">From $9.99/mo · save ${saving(c.autoPrice).toLocaleString('en-US')}/yr</span></span>
+      </span>
+    </a>
+  ))}
+</div>

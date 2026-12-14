@@ -1,0 +1,102 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../../layouts/Base.astro';
+import AltCards from '../../components/AltCards.astro';
+import Faq from '../../components/Faq.astro';
+import Cta from '../../components/Cta.astro';
+import { APP, ALTERNATIVES, COMPETITORS, LM_YEARLY, yearly, saving, SYNC, type Alternative, type Competitor } from '../../data/site';
+import { abs, faqSchema, howToSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return ALTERNATIVES.map((a) => ({ params: { slug: a.slug }, props: { a, c: COMPETITORS.find((c) => c.name === a.competitor)! } }));
+}
+const { a, c } = Astro.props as { a: Alternative; c: Competitor };
+const icons = import.meta.glob<{ default: ImageMetadata }>('../../assets/compare/*', { eager: true });
+const save = saving(c.autoPrice);
+const US = APP.name;
+const url = abs(Astro.site, `/alternatives/${a.slug}/`);
+
+const steps = [
+  { title: `Install ${US}`, text: `Install from the Shopify App Store and start the ${APP.trialDays}-day free trial. You can keep ${c.name} installed while you set up.` },
+  { title: 'Recreate your pricing formula', text: 'In the Formula Builder, write your price as weight × purity × live rate, plus making charge, wastage, diamonds or any variable you use.' },
+  { title: 'Assign products and enter weights', text: 'Assign the formula by collection, tag or product, then enter each variant\'s metal weight and karat in the Variant Editor (or in bulk with CSV).' },
+  { title: 'Preview, push and automate', text: 'Check the before-and-after prices, push them to Shopify, turn on Auto-Approve and choose a sync schedule. Then uninstall ' + c.name + '.' },
+];
+const faq = [
+  { q: `What is the best ${c.name} alternative for Shopify?`, a: `${US}. It automates jewellery price updates from $9.99/month, against $${c.autoPrice}/month for ${c.name}'s cheapest automatic plan (${c.autoPlan}), and syncs as often as every 10 minutes (every 2 minutes on Elite) with stop-loss protection on every plan.` },
+  { q: `Is there a cheaper alternative to ${c.name}?`, a: `Yes. ${US} costs $${LM_YEARLY} a year for automatic updates, against $${yearly(c.autoPrice).toLocaleString('en-US')} a year for ${c.name}: a saving of about $${save.toLocaleString('en-US')} a year, based on App Store listings checked ${APP.compareCheckedHuman}.` },
+  { q: `How do I switch from ${c.name} to ${US}?`, a: `Install ${US}, recreate your formula in the Formula Builder, assign it to products and enter variant weights, then push prices and turn on Auto-Approve. KLYX gives free setup assistance on every plan, so you can ask the team to move your setup for you.` },
+  { q: `Will switching from ${c.name} change my prices?`, a: `Not until you approve them. ${US} shows a before-and-after preview of every variant, and nothing is pushed to Shopify until you confirm or turn on Auto-Approve.` },
+  { q: `How often does ${US} update prices?`, a: SYNC.sentence },
+];
+const schema = [
+  {
+    '@type': 'ItemList', '@id': `${url}#list`, name: `${c.name} alternatives for Shopify`, numberOfItems: 1,
+    itemListElement: [{ '@type': 'ListItem', position: 1, item: { '@id': `${abs(Astro.site, '/')}#app` } }],
+  },
+  faqSchema(faq),
+  howToSchema(`How to switch from ${c.name} to ${US}`, `Move your Shopify jewellery pricing from ${c.name} to ${US} in four steps.`, steps, 'PT20M'),
+];
+---
+<Base title={`Best ${c.name} Alternative for Shopify (2026): ${US}`} description={`Looking for a ${c.name} alternative? ${US} automates Shopify jewellery pricing from $9.99/mo vs $${c.autoPrice}/mo, syncs every 10 min and includes stop-loss. Save $${save.toLocaleString('en-US')}/yr.`} ogImage="/og/compare.jpg"
+  crumbs={[{ name: 'Alternatives', href: '/alternatives/' }, { name: `${c.name} alternative`, href: `/alternatives/${a.slug}/` }]} schema={schema}>
+  <section class="page-hero wrap">
+    <p class="eyebrow reveal">{c.name} alternative</p>
+    <h1 data-split>The best {c.name} alternative for Shopify: {US}</h1>
+    <p class="lead answer">Looking for an alternative to {c.fullName}? {US} automates jewellery price updates from <strong>$9.99/month</strong>, against ${c.autoPrice}/month for {c.name}'s cheapest automatic plan. It syncs as often as every 10 minutes and includes stop-loss protection on every plan.</p>
+
+    <div class="alt-pair reveal">
+      <div class="alt-side card">
+        <Image src={icons[`../../assets/compare/${c.icon}`].default} alt={`${c.fullName} Shopify app icon`} width={56} height={56} class="alt-ic" />
+        <div><span class="alt-tag">Instead of</span><b>{c.fullName}</b><span class="muted">Automatic from ${c.autoPrice}/mo · {c.sync}</span></div>
+      </div>
+      <span class="alt-arrow gold" aria-hidden="true">→</span>
+      <div class="alt-side alt-us card glow">
+        <Image src={icons['../../assets/compare/live-metal.jpg'].default} alt={`${US} app icon`} width={56} height={56} class="alt-ic" />
+        <div><span class="alt-tag">Use</span><b>{US}</b><span class="muted">Automatic from $9.99/mo · every 10 min</span></div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:28px"><a class="btn btn-gold magnetic" href={APP.installUrl} rel="noopener" target="_blank">Start {APP.trialDays}-day free trial</a><a class="btn btn-ghost" href={`/compare/${c.slug}/`}>Full feature comparison</a></div>
+  </section>
+
+  <section class="wrap wrap-narrow section-sm">
+    <h2 class="reveal">What is {c.name}?</h2>
+    <p class="reveal">{a.what}</p>
+    <p class="reveal"><strong>Who it suits:</strong> {a.goodFor}</p>
+  </section>
+
+  <section class="wrap section-sm">
+    <h2 class="reveal">Why jewellers look for a {c.name} alternative</h2>
+    <div class="grid grid-2">
+      {a.why.map(([t, d], i) => <div class="card glow reveal" style={`--d:${(i % 2) * 80}ms`}><h3>{t}</h3><p>{d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap section-sm">
+    <h2 class="reveal">{US} as your {c.name} alternative</h2>
+    <div class="kpis">
+      <div class="kpi card glow reveal"><b class="gold">$9.99</b><span>Automatic updates / month (vs ${c.autoPrice})</span></div>
+      <div class="kpi card glow reveal" style="--d:80ms"><b class="gold">10 min</b><span>Fastest sync from $9.99 (vs {c.sync})</span></div>
+      <div class="kpi card glow reveal" style="--d:160ms"><b class="gold">${save.toLocaleString('en-US')}</b><span>Saved per year</span></div>
+    </div>
+    <div class="table-wrap reveal" style="margin-top:24px"><table>
+      <caption>From each app's public Shopify App Store listing, checked {APP.compareCheckedHuman}.</caption>
+      <thead><tr><th></th><th>{c.name}</th><th class="win">{US} (alternative)</th></tr></thead>
+      <tbody>{c.rows.map((r) => <tr><td><strong>{r[0]}</strong></td><td>{r[2]}</td><td class="win">{r[1]}</td></tr>)}</tbody>
+    </table></div>
+    <p style="margin-top:16px"><a href={`/compare/${c.slug}/`}>See the full {US} vs {c.name} comparison, with plans and yearly cost →</a></p>
+  </section>
+
+  <section class="wrap wrap-narrow section-sm">
+    <h2 class="reveal">How to switch from {c.name} in 4 steps</h2>
+    <ol class="steps" style="list-style:none;padding:0">
+      {steps.map((s, i) => <li class="step reveal"><span class="step-n">{i + 1}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
+    </ol>
+  </section>
+
+  <section class="wrap wrap-narrow section-sm"><Faq items={faq} title="Frequently asked questions" /></section>
+  <section class="wrap section-sm"><h2 class="reveal">Alternatives to other Shopify gold price apps</h2><AltCards exclude={a.slug} /><p style="margin-top:20px"><a href="/alternatives/">All alternatives →</a></p></section>
+  <section class="wrap wrap-narrow"><p class="note">Details about {c.name} come from its public Shopify App Store listing on {APP.compareCheckedHuman}. Prices are in USD and may change. {c.fullName} is a trademark of its owner; KLYX is not affiliated with it.</p></section>
+  <Cta />
+</Base>

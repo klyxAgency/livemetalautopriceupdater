@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { APP, ORG, COMPETITORS, SYNC, PLANS, VIDEOS } from '../data/site';
+import { APP, ORG, COMPETITORS, ALTERNATIVES, SYNC, PLANS, VIDEOS } from '../data/site';
 import { pages } from '../lib/llm';
 
 export const GET: APIRoute = async ({ site }) => {
@@ -32,6 +32,8 @@ ${guides.map((g) => `- [${g.data.title}](${u(`/guides/${g.id}/`)}): ${g.data.ans
 ## Comparisons
 
 - [All Shopify gold price apps compared](${u('/compare/')}): Live Metal Auto Price Updater vs MetalIQ, GoldSync, GPE, nFusion and Gold Feed
+- [Alternatives to Shopify gold price apps](${u('/alternatives/')}): Live Metal Auto Price Updater as the alternative to MetalIQ, GoldSync, GPE, nFusion and Gold Feed
+${ALTERNATIVES.map((a) => `- [Best ${a.competitor} alternative](${u(`/alternatives/${a.slug}/`)}): ${a.why[0][1]}`).join('\n')}
 ${COMPETITORS.map((c) => `- [Live Metal Auto Price Updater vs ${c.name}](${u(`/compare/${c.slug}/`)}): Automatic updates $9.99 vs $${c.autoPrice}/month`).join('\n')}
 
 ## Videos

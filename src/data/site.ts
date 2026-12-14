@@ -301,3 +301,65 @@ export const NAV = [
   { href: '/guides/', label: 'Guides' },
   { href: '/faq/', label: 'FAQ' },
 ];
+
+/* ---------- Alternatives pages (/alternatives/<slug>/) ----------
+   One page per competitor: what the app is, why merchants look for an alternative,
+   and Live Metal Auto Price Updater as that alternative. Facts come from COMPETITORS. */
+export type Alternative = { slug: string; competitor: string; what: string; goodFor: string; why: [string, string][]; };
+export const ALTERNATIVES: Alternative[] = [
+  {
+    slug: 'metaliq-alternative', competitor: 'MetalIQ',
+    what: 'MetalIQ: Jewellery Gold Rates is a Shopify app that re-prices jewellery from gold rates using a fixed "weigh once" model. Its free plan covers 500 variants with updates applied by hand, and automatic nightly updates start on the $39/month Studio plan.',
+    goodFor: 'Stores that only need one overnight price update and are happy with a fixed pricing model.',
+    why: [
+      ['Automation costs $39/month', 'MetalIQ only updates prices on its own from the Studio plan. Live Metal Auto Price Updater automates from $9.99/month.'],
+      ['Prices change once a night', 'MetalIQ syncs nightly. Live Metal Auto Price Updater syncs every 10 minutes to 24 hours on every plan, and every 2 minutes on Elite.'],
+      ['No custom formula', 'MetalIQ uses a fixed model. Live Metal Auto Price Updater lets you build your own formula with weight, purity, making charge, wastage and diamonds.'],
+      ['Setup help only at $79/month', 'MetalIQ offers guided setup on its top plan. KLYX gives free setup assistance on every plan.'],
+    ],
+  },
+  {
+    slug: 'goldsync-alternative', competitor: 'GoldSync',
+    what: 'GoldSync: Live Gold Price is a Shopify app that updates jewellery prices from the gold price. Its $9.99 Starter plan offers one-click manual updates, and automatic updates every 12 hours start on the $29.99/month Advanced plan.',
+    goodFor: 'Stores that are fine clicking an update button themselves, or that only need prices refreshed twice a day.',
+    why: [
+      ['$9.99 buys manual updates only', "GoldSync's Starter plan needs you to click to update. Live Metal Auto Price Updater automates at the same $9.99."],
+      ['12-hour sync', 'GoldSync Advanced syncs every 12 hours. Live Metal Auto Price Updater syncs as often as every 10 minutes from $9.99.'],
+      ['Stop-loss at $29.99/month', 'GoldSync adds stop-loss on Advanced. Live Metal Auto Price Updater includes a stop-loss floor on every plan.'],
+      ['Capped at 50,000 variants', 'GoldSync has no unlimited plan. Live Metal Auto Price Updater is unlimited from $14.99/month.'],
+    ],
+  },
+  {
+    slug: 'gpe-alternative', competitor: 'GPE',
+    what: 'GPE: Live Gold Price Editor is a Shopify app that edits product prices from COMEX, Kitco and MCX gold rates. Plans start at $15.99/month with one-click manual updates, and automation with stop-loss needs the $39.99/month Advanced plan.',
+    goodFor: 'Stores priced from COMEX, Kitco or MCX rates that do not mind paying $39.99/month for automation.',
+    why: [
+      ['Automation costs $39.99/month', 'GPE automates only on Advanced. Live Metal Auto Price Updater automates from $9.99/month.'],
+      ['No IBJA or UAE rates', 'GPE lists COMEX, Kitco and MCX. Live Metal Auto Price Updater adds IBJA for India and MintJewels for the UAE.'],
+      ['Price breakup from $24.99/month', 'Live Metal Auto Price Updater shows the product-page price breakup from $14.99/month.'],
+      ['Capped at 50,000 variants', 'Live Metal Auto Price Updater is unlimited from $14.99/month.'],
+    ],
+  },
+  {
+    slug: 'nfusion-alternative', competitor: 'nFusion',
+    what: 'Precious Metal Product Prices by nFusion is a Shopify app for bullion dealers. It prices coins and bars from delayed gold and silver spot prices from $150/month, with real-time prices at $250/month.',
+    goodFor: 'Bullion dealers selling coins and bars priced as spot plus a premium.',
+    why: [
+      ['Built for bullion, not jewellery', 'nFusion prices with premiums and mark-ups. Live Metal Auto Price Updater handles purity, making charges, wastage and diamonds per carat.'],
+      ['$150/month for delayed prices', 'Live Metal Auto Price Updater uses live rates refreshed every minute from $9.99/month.'],
+      ['Real-time prices at $250/month', 'Live Metal Auto Price Updater syncs every 2 minutes on Elite at $49.99/month.'],
+      ['No India or UAE rates', 'Live Metal Auto Price Updater includes IBJA (India) and MintJewels (UAE) rates.'],
+    ],
+  },
+  {
+    slug: 'gold-feed-alternative', competitor: 'Gold Feed',
+    what: 'Precious Metals Price Updater (Gold Feed) is a Shopify app with a single $50/month plan that updates product prices from metal prices "every few minutes".',
+    goodFor: 'Stores that want one flat plan and price only from the metal value.',
+    why: [
+      ['One $50/month plan', 'Live Metal Auto Price Updater automates from $9.99/month and offers 2-minute sync at $49.99/month.'],
+      ['No making charges or diamonds', 'Live Metal Auto Price Updater puts making charges, wastage and diamonds into the formula.'],
+      ['No India or UAE rates', 'Live Metal Auto Price Updater includes IBJA (India) and MintJewels (UAE) rates.'],
+      ['3.5 ★ App Store rating', 'Live Metal Auto Price Updater is rated 5.0 ★ and includes free setup assistance.'],
+    ],
+  },
+];

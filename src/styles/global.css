@@ -425,3 +425,23 @@ caption { caption-side: bottom; padding: 12px; font-size: .82rem; color: var(--m
 .foot-klyx { border-top: 1px solid var(--line-2); margin-top: 36px; padding-top: 28px; }
 .foot-klyx ul { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); column-gap: 20px; }
 .yt-sm .yt-cap { left: auto; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,.8); font-size: .72rem; font-variant-numeric: tabular-nums; }
+
+/* Alternatives: competitor app → our app */
+.alt-list { display: grid; gap: 12px; }
+.alt-row, .alt-pair { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: center; text-decoration: none; color: var(--text); }
+.alt-row { padding: 18px; }
+.alt-pair { margin-top: 28px; }
+.alt-side { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.alt-pair .alt-side { padding: 18px; }
+.alt-side > span, .alt-side > div { display: flex; flex-direction: column; min-width: 0; }
+.alt-side b { font-family: var(--display); font-size: 1.05rem; line-height: 1.25; }
+.alt-side .muted { font-size: .86rem; }
+.alt-ic { border-radius: 12px; flex: none; }
+.alt-tag { font-family: ui-monospace, Consolas, monospace; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.alt-us { border-color: rgba(232,192,105,.45); }
+.alt-us .alt-tag, .alt-row .alt-side + .alt-arrow + .alt-side .alt-tag { color: var(--gold-2, #e8c069); }
+.alt-arrow { font-size: 1.6rem; font-weight: 700; justify-self: center; transform: rotate(90deg); line-height: 1; }
+@media (min-width: 720px) {
+  .alt-row, .alt-pair { grid-template-columns: 1fr auto 1fr; gap: 18px; }
+  .alt-arrow { transform: none; }
+}

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CompareCards from '../../components/CompareCards.astro';
+import AltCards from '../../components/AltCards.astro';
 import Faq from '../../components/Faq.astro';
 import Cta from '../../components/Cta.astro';
 import { APP, COMPETITORS, LM_YEARLY, yearly } from '../../data/site';
@@ -41,5 +42,6 @@ const faq = [
   </section>
   <section class="wrap wrap-narrow section-sm"><Faq items={faq} title="Frequently asked questions" /></section>
   <section class="wrap wrap-narrow"><p class="note">Live Metal Auto Price Updater is made by KLYX. Competitor details are taken from public Shopify App Store listings and may change; please check each listing before deciding. Other product names and trademarks belong to their owners and are shown for identification only. KLYX is not affiliated with them.</p></section>
+  <section class="wrap section-sm"><h2 class="reveal">Looking for an alternative to your current app?</h2><AltCards /></section>
   <Cta />
 </Base>

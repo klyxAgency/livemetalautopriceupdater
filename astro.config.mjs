@@ -21,7 +21,7 @@ export default defineConfig({
       lastmod: new Date(),
       serialize(item) {
         const u = item.url.replace(SITE_URL, '');
-        item.priority = u === '/' ? 1.0 : /^\/(pricing|features|compare|live-gold-price-shopify|shopify-jewellery-gold-rates)\//.test(u) ? 0.9 : /^\/(privacy|terms|changelog)\//.test(u) ? 0.3 : 0.7;
+        item.priority = u === '/' ? 1.0 : /^\/(pricing|features|compare|alternatives|live-gold-price-shopify|shopify-jewellery-gold-rates)\//.test(u) ? 0.9 : /^\/(privacy|terms|changelog)\//.test(u) ? 0.3 : 0.7;
         return item;
       },
     }),

@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import CompareCards from '../../components/CompareCards.astro';
 import Faq from '../../components/Faq.astro';
 import Cta from '../../components/Cta.astro';
-import { APP, COMPETITORS, PLANS, LM_YEARLY, yearly, saving, SYNC, type Competitor } from '../../data/site';
+import { APP, ALTERNATIVES, COMPETITORS, PLANS, LM_YEARLY, yearly, saving, SYNC, type Competitor } from '../../data/site';
 import { faqSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -21,7 +21,7 @@ const faq = [
   { q: `Can I switch from ${c.name} to Live Metal Auto Price Updater?`, a: `Yes. Install Live Metal Auto Price Updater, recreate your pricing formula in the Formula Builder and enter variant weights in the Variant Editor. KLYX offers free setup assistance on every plan, and there is a ${APP.trialDays}-day free trial.` },
 ];
 ---
-<Base title={`Live Metal Auto Price Updater vs ${c.name}: Best ${c.name} Alternative for Shopify`} description={`Live Metal Auto Price Updater vs ${c.name}: automatic gold price updates for $9.99 vs ${c.autoPrice}/mo. Compare sync speed, formulas and stop-loss. Save ${save.toLocaleString('en-US')}/yr.`} ogImage="/og/compare.jpg"
+<Base title={`Live Metal Auto Price Updater vs ${c.name}: Price, Sync and Features Compared`} description={`Live Metal Auto Price Updater vs ${c.name}: automatic gold price updates for $9.99 vs ${c.autoPrice}/mo. Compare sync speed, formulas and stop-loss. Save ${save.toLocaleString('en-US')}/yr.`} ogImage="/og/compare.jpg"
   crumbs={[{ name: 'Compare', href: '/compare/' }, { name: `Live Metal Auto Price Updater vs ${c.name}`, href: `/compare/${c.slug}/` }]} schema={[faqSchema(faq)]}>
   <section class="page-hero wrap">
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px" class="reveal">
@@ -36,7 +36,7 @@ const faq = [
       <div class="kpi glow reveal" style="--d:80ms"><b class="gold">10 min vs {c.sync}</b><span>Price sync from $9.99</span></div>
       <div class="kpi glow reveal" style="--d:160ms"><b class="gold">${save.toLocaleString('en-US')}</b><span>Saved per year</span></div>
     </div>
-    <div class="btn-row" style="margin-top:28px"><a class="btn btn-gold magnetic" href={APP.installUrl} rel="noopener" target="_blank">Install Live Metal Auto Price Updater free</a><a class="btn btn-ghost" href="#scorecard">See the scorecard</a></div>
+    <div class="btn-row" style="margin-top:28px"><a class="btn btn-gold magnetic" href={APP.installUrl} rel="noopener" target="_blank">Install free on Shopify</a><a class="btn btn-ghost" href="#scorecard">See the scorecard</a></div>
   </section>
   <section class="wrap section-sm" id="scorecard">
     <h2 class="reveal">Live Metal Auto Price Updater vs {c.name} scorecard</h2>
@@ -60,7 +60,8 @@ const faq = [
       <div class="card glow reveal"><h3>Live Metal Auto Price Updater</h3><div class="table-wrap"><table style="min-width:0"><tbody>{PLANS.map((p) => <tr><td><strong>{p.name}</strong></td><td>${p.price}/mo</td><td class="muted">{p.blurb}</td></tr>)}</tbody></table></div></div>
       <div class="card glow reveal" style="--d:100ms"><h3>{c.fullName}</h3><div class="table-wrap"><table style="min-width:0"><tbody>{c.plans.map((p) => <tr><td><strong>{p[0]}</strong></td><td>{p[1]}</td><td class="muted">{p[2]}</td></tr>)}</tbody></table></div></div>
     </div>
-    {c.guide && <p style="margin-top:20px">Read more: <a href={c.guide.url} rel="noopener">{c.guide.title}</a></p>}
+    <p style="margin-top:20px">Switching? Read <a href={`/alternatives/${ALTERNATIVES.find((a) => a.competitor === c.name)?.slug}/`}>the best {c.name} alternative</a> and how to move your setup.</p>
+    {c.guide && <p style="margin-top:8px">Read more: <a href={c.guide.url} rel="noopener">{c.guide.title}</a></p>}
   </section>
   <section class="wrap wrap-narrow section-sm"><Faq items={faq} title="Frequently asked questions" /></section>
   <section class="wrap section-sm"><h2 class="reveal">Compare Live Metal Auto Price Updater with other apps</h2><CompareCards exclude={c.slug} /><p style="margin-top:20px"><a href="/compare/">All six apps in one table →</a></p></section>
